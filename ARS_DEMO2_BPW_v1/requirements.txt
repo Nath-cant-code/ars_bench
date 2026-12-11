@@ -1,0 +1,5 @@
+swig
+torch
+numpy
+matplotlib
+gymnasium[box2d]
