@@ -1,0 +1,54 @@
+root: /Users/nath/Projects/ars_bench | python: /Users/nath/Projects/ars_bench/.venv/bin/python
+== 1. folder check ==
+  bench.py           PEN=original  BPW=original
+  buffer.py          PEN=original  BPW=original
+  data_collector.py  PEN=original  BPW=original
+  networks.py        PEN=original  BPW=original
+  requirements.txt   PEN=original  BPW=original
+  sac_agent.py       PEN=original  BPW=original
+  train.py           PEN=original  BPW=original
+  utils.py           PEN=original  BPW=original
+== 2. apply fixes ==
+  ARS_DEMO2_PEN_v1/utils.py: patched
+  ARS_DEMO2_BPW_v1/utils.py: patched
+  ARS_DEMO2_PEN_v1/sac_agent.py: patched
+  ARS_DEMO2_BPW_v1/sac_agent.py: patched
+  ARS_DEMO2_PEN_v1/train.py: patched
+  ARS_DEMO2_BPW_v1/train.py: patched
+  ARS_DEMO2_PEN_v1/data_collector.py: patched
+  ARS_DEMO2_BPW_v1/data_collector.py: patched
+== 3. verify ==
+  both folders byte-identical for all checked files; all .py files compile
+== 4. .gitignore ==
+  /Users/nath/Projects/ars_bench/.gitignore: added nothing (already complete)
+== 5. smoke test (Pendulum, CPU, 4 threads) ==
+  [PASS] cql penalty == naive reference     exit 0 (2s)
+  [PASS] CQL evaluated at s, batched 
+  [PASS] collect: disconnect at 1000        exit 3 (4s)
+  [PASS] collect: refuses fresh restart     exit 1 (1s)
+  [PASS] collect: --resume                  exit 0 (3s)
+  [PASS] dataset size / meta (n=1500)
+  [PASS] collect timing survives resume (updates=1000)
+  [PASS] collect: refuses to replace dataset exit 1 (1s)
+  [PASS] pretrain: disconnect at 200        exit 3 (4s)
+  [PASS] pretrain: --resume                 exit 0 (4s)
+  [PASS] pretrain file = full state, CPU-loadable 
+  [PASS] pretrain updates counted once (400)
+  [PASS] hybrid(--pretrained): disconnect 800 exit 3 (4s)
+  [PASS] hybrid(--pretrained): --resume     exit 0 (3s)
+  [PASS] hybrid eval points [0, 400, 800, 1200]
+  [PASS] hybrid timers (945 updates, 1200 env steps) (updates=945, upd_s=2.73)
+  [PASS] full-state pretrain loaded 
+  [PASS] provenance + fixed eval seeds 
+  [PASS] online                             exit 0 (4s)
+  [PASS] online eval points / updates (701)
+  [PASS] online: refuses fresh restart      exit 1 (1s)
+  [PASS] online: --resume on finished run   exit 0 (2s)
+  [PASS] finished run left untouched 
+  [PASS] offline (legacy mode)              exit 0 (4s)
+  [PASS] offline eval points / updates 
+  [PASS] hybrid with own pretrain (legacy)  exit 0 (4s)
+  [PASS] legacy hybrid counts 
+  [PASS] BipedalWalker import + presets     exit 0 (1s)
+  all smoke checks passed in 45s | python 3.12.7 torch 2.15.0 gymnasium 1.4.0 | Apple M1 Pro
+STEP 1 OK

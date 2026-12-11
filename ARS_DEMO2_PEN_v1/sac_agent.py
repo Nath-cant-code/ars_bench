@@ -1,11 +1,14 @@
 import copy
-import numpy as np
+import math
 import torch
 import torch.nn.functional as F
 
 from networks import Actor, TwinCritic
 
-# Automatically adjusts temperature, alpha, via self.target_entropy = -float(act_dim) to balance exploration and exploitation.
+
+# Automatically adjusts temperature, alpha, via self.target_entropy = -float(act_dim) to balance
+# exploration and exploitation. With cql_alpha > 0 the critic loss adds the CQL(H) penalty
+# (used only for offline training / pretraining).
 class SACAgent:
     def __init__(self, obs_dim, act_dim, device, hidden=256, lr=3e-4,
                  gamma=0.99, tau=0.005):
@@ -28,28 +31,27 @@ class SACAgent:
         return a.cpu().numpy()[0]
 
     def _cql_penalty(self, s, s2, q1_data, q2_data, n=10):
-        """CQL(H): logsumexp over random + policy actions minus dataset Q."""
+        """CQL(H) (Kumar et al., 2020): logsumexp over n uniform-random, n current-policy and
+        n next-state-policy actions, ALL evaluated at the current state s (importance-corrected
+        by their log-densities), minus the dataset Q. One batched critic call for all 3n actions."""
         B = s.shape[0]
-        rep = lambda x: x.unsqueeze(1).expand(-1, n, -1).reshape(B * n, -1)
-        s_r, s2_r = rep(s), rep(s2)
-        rand_a = torch.rand(B * n, self.act_dim, device=self.device) * 2 - 1
-        rand_logp = self.act_dim * np.log(0.5)
+        s_r = s.repeat_interleave(n, dim=0)                       # (B*n, obs), state b in rows b*n..
+        rand_a = torch.rand(B * n, self.act_dim, device=s.device) * 2 - 1
         with torch.no_grad():
             pa, plogp = self.actor(s_r)
-            na, nlogp = self.actor(s2_r)
-        out = []
-        for q_idx, q_data in enumerate((q1_data, q2_data)):
-            qs = []
-            for a, corr in ((rand_a, rand_logp), (pa, plogp), (na, nlogp)):
-                src = s2_r if a is na else s_r
-                q = self.critic(src, a)[q_idx].view(B, n)
-                corr = corr.view(B, n) if torch.is_tensor(corr) else corr
-                qs.append(q - corr)
-            lse = torch.logsumexp(torch.cat(qs, dim=1), dim=1)
-            out.append((lse - q_data).mean())
-        return out[0] + out[1]
+            na, nlogp = self.actor(s2.repeat_interleave(n, dim=0))
+        q1, q2 = self.critic(s_r.repeat(3, 1), torch.cat([rand_a, pa, na], dim=0))
+        rand_logp = torch.full_like(plogp, self.act_dim * math.log(0.5))  # uniform on [-1, 1]^d
+        corr = torch.stack([rand_logp, plogp, nlogp]).view(3, B, n)
+
+        def pen(q, q_data):
+            q = (q.view(3, B, n) - corr).permute(1, 0, 2).reshape(B, 3 * n)
+            return (torch.logsumexp(q, dim=1) - q_data).mean()
+
+        return pen(q1, q1_data) + pen(q2, q2_data)
 
     def update(self, batch, cql_alpha=0.0):
+        """One SAC (+ optional CQL) gradient step. Returns detached tensors (no .item() GPU syncs)."""
         s, a, r, s2, d = batch
         alpha = self.log_alpha.exp().detach()
 
@@ -85,14 +87,14 @@ class SACAgent:
             for p, pt in zip(self.critic.parameters(), self.critic_targ.parameters()):
                 pt.mul_(1 - self.tau).add_(self.tau * p)
 
-        return dict(critic_loss=critic_loss.item(), actor_loss=actor_loss.item(),
-                    alpha=alpha.item())
+        return dict(critic_loss=critic_loss.detach(), actor_loss=actor_loss.detach(), alpha=alpha)
 
     def save(self, path):
+        """Weights only (actor, critic, log_alpha)."""
         torch.save({"actor": self.actor.state_dict(), "critic": self.critic.state_dict(),
                     "log_alpha": self.log_alpha.detach().cpu()}, path)
 
-    # ---- full training state (resume after Colab disconnect)
+    # ---- full training state (resume after a disconnect; shared pretrain file)
     def state(self):
         return {"actor": self.actor.state_dict(), "critic": self.critic.state_dict(),
                 "critic_targ": self.critic_targ.state_dict(),
@@ -111,11 +113,26 @@ class SACAgent:
         self.critic_opt.load_state_dict(s["critic_opt"])
         self.alpha_opt.load_state_dict(s["alpha_opt"])
 
-    def load(self, path):
-        """Load weights written by save() (e.g. *_offline_sac.pt); target critic synced."""
-        s = torch.load(path, map_location=self.device)
+    def _load_weights(self, s):
         self.actor.load_state_dict(s["actor"])
         self.critic.load_state_dict(s["critic"])
         self.critic_targ.load_state_dict(s["critic"])
         with torch.no_grad():
             self.log_alpha.copy_(s["log_alpha"].to(self.device))
+
+    def load(self, path):
+        """Load weights written by save() (e.g. *_offline_sac.pt); target critic synced."""
+        self._load_weights(torch.load(path, map_location=self.device))
+
+    def load_any(self, path):
+        """Load a pretrain-mode file (full state incl. target critic and optimisers) or a
+        weights-only save() file. map_location makes a CUDA (T4) file load on a CPU-only Mac.
+        Returns (kind, meta)."""
+        s = torch.load(path, map_location=self.device, weights_only=False)
+        meta = s.get("meta", {}) if isinstance(s, dict) else {}
+        st = s["agent"] if "agent" in s else s
+        if "critic_targ" in st and "actor_opt" in st:
+            self.load_state(st)
+            return "full", meta
+        self._load_weights(st)
+        return "weights", meta
