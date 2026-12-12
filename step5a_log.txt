@@ -1,0 +1,17 @@
+root: /Users/nath/Projects/ars_bench | python: /Users/nath/Projects/ars_bench/.venv/bin/python
+== 1. code check / apply ==
+  ARS_DEMO2_PEN_v1/mixers.py: up to date
+  ARS_DEMO2_BPW_v1/mixers.py: up to date
+  ARS_DEMO2_PEN_v1/train.py: up to date
+  ARS_DEMO2_BPW_v1/train.py: up to date
+  ars_bench/analyze.py: up to date
+  both folders byte-identical; all .py compile
+== 2. tests ==
+  [PASS] road_norm unit test                exit 0 (1s)
+  [PASS] collect (tiny)                     exit 0 (5s)
+  [PASS] pretrain (tiny)                    exit 0 (4s)
+  [PASS] road_norm: disconnect at 500       exit 3 (3s)
+  [PASS] road_norm: --resume                exit 0 (3s)
+  [PASS] road_norm log contiguous across resume, flagged norm=True
+  all tests passed
+STEP 5 OK (apply smoke)

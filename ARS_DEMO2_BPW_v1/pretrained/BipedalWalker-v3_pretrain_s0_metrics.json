@@ -1,0 +1,100 @@
+{
+  "history": {
+    "x": [
+      0
+    ],
+    "ret": [
+      -22.39609146118164
+    ]
+  },
+  "convergence_step": null,
+  "sustained_convergence_step": null,
+  "solved_step": null,
+  "final_avg_reward": -22.39609146118164,
+  "best_reward": -22.39609146118164,
+  "target": 200.0,
+  "solved_return": 300.0,
+  "eval_seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+  ],
+  "timing": {
+    "pretrain_update_s": 711.8036481940362,
+    "pretrain_updates": 50000,
+    "offline_update_s": 0.0,
+    "offline_updates": 0,
+    "online_update_s": 0.0,
+    "online_updates": 0,
+    "online_env_s": 0.0,
+    "online_env_steps": 0,
+    "online_total_s": 0.0
+  },
+  "sessions": [
+    {
+      "host": "colab",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.18",
+      "torch": "2.14.1+cu130",
+      "numpy": "2.4.6",
+      "gymnasium": "1.4.0",
+      "device": "cuda",
+      "threads": 4,
+      "cpu_count": 2,
+      "gpu": "Tesla T4"
+    }
+  ],
+  "pretrained_from": null,
+  "mixer": null,
+  "progress": {
+    "phase": "done",
+    "step": 0,
+    "complete": true
+  },
+  "args": {
+    "env": "BipedalWalker-v3",
+    "mode": "pretrain",
+    "dataset": null,
+    "online_steps": 150000,
+    "offline_steps": 50000,
+    "pretrain_steps": 50000,
+    "start_steps": 10000,
+    "update_after": 10000,
+    "hybrid_update_after": 1000,
+    "batch_size": 256,
+    "replay_size": 300000,
+    "cql_alpha": 0.5,
+    "finetune_cql_alpha": 0.0,
+    "eval_every": 5000,
+    "eval_episodes": 10,
+    "eval_seed_base": 100000,
+    "target_return": 200.0,
+    "solved_return": 300.0,
+    "ckpt_every": 10000,
+    "resume": true,
+    "overwrite": false,
+    "pretrained": null,
+    "seed": 0,
+    "mix": "static",
+    "mix_min": 0.1,
+    "mix_max": 0.5,
+    "td_beta": 0.99,
+    "road_period": 200,
+    "road_c": 2.0,
+    "road_kappa": 1.0,
+    "road_tau": 1000,
+    "road_rq_batch": 256,
+    "outdir": "/content/drive/MyDrive/CSAI_Y3_ARS/ARS_COLAB_OUT_BPW",
+    "device": "cuda",
+    "threads": 4,
+    "stop_at": null
+  }
+}

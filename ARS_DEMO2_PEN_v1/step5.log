@@ -1,0 +1,230 @@
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: hybrid/road_norm | seed: 0 | outdir: results
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+No checkpoint found; starting fresh
+Loaded 20000 offline transitions from ./offline_dataset_Pendulum-v1.pkl
+Loaded pretrained full state from pretrained/Pendulum-v1_pretrain_s0.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward    -187.5 | time      0s
+[ckpt] online step 0 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -187.6 | time      0s
+[hybrid-online] step    2000 | avg reward    -186.7 | time      5s
+[ckpt] online step 2000 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+[hybrid-online] step    3000 | avg reward    -185.8 | time     10s
+[hybrid-online] step    4000 | avg reward    -186.8 | time     14s
+[ckpt] online step 4000 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+[hybrid-online] step    5000 | avg reward    -187.1 | time     19s
+[hybrid-online] step    6000 | avg reward    -177.8 | time     23s
+[ckpt] online step 6000 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+[hybrid-online] step    7000 | avg reward    -177.8 | time     28s
+[hybrid-online] step    8000 | avg reward    -177.2 | time     32s
+[ckpt] online step 8000 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+[hybrid-online] step    9000 | avg reward    -176.9 | time     36s
+[hybrid-online] step   10000 | avg reward    -177.7 | time     40s
+[ckpt] online step 10000 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+[hybrid-online] step   11000 | avg reward    -176.9 | time     45s
+[hybrid-online] step   12000 | avg reward    -176.5 | time     49s
+[ckpt] online step 12000 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+[hybrid-online] step   13000 | avg reward    -176.7 | time     54s
+[hybrid-online] step   14000 | avg reward    -170.5 | time     58s
+[ckpt] online step 14000 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+[hybrid-online] step   15000 | avg reward    -170.8 | time     62s
+[hybrid-online] step   16000 | avg reward    -170.6 | time     66s
+[ckpt] online step 16000 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+[hybrid-online] step   17000 | avg reward    -171.6 | time     71s
+[hybrid-online] step   18000 | avg reward    -170.9 | time     75s
+[ckpt] online step 18000 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+[hybrid-online] step   19000 | avg reward    -170.6 | time     80s
+[hybrid-online] step   20000 | avg reward    -170.5 | time     84s
+[ckpt] online step 20000 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+[ckpt] done step 0 -> results/Pendulum-v1_hybrid_road_norm_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 0
+Average Reward (last 3 evals): -170.7 | best: -170.5
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=78.8, online_env_s=2.3, mixer_s=0.2
+==================================================
+Saved outputs with prefix results/Pendulum-v1_hybrid_road_norm_s0_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode hybrid --mix road_norm --seed 0 --pretrained pretrained/Pendulum-v1_pretrain_s0.pt --outdir results --resume --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: hybrid/road_norm | seed: 1 | outdir: results
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+No checkpoint found; starting fresh
+Loaded 20000 offline transitions from ./offline_dataset_Pendulum-v1.pkl
+Loaded pretrained full state from pretrained/Pendulum-v1_pretrain_s1.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward    -187.8 | time      0s
+[ckpt] online step 0 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -187.8 | time      0s
+[hybrid-online] step    2000 | avg reward    -184.9 | time      5s
+[ckpt] online step 2000 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+[hybrid-online] step    3000 | avg reward    -185.1 | time     10s
+[hybrid-online] step    4000 | avg reward    -183.4 | time     14s
+[ckpt] online step 4000 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+[hybrid-online] step    5000 | avg reward    -183.3 | time     19s
+[hybrid-online] step    6000 | avg reward    -175.9 | time     24s
+[ckpt] online step 6000 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+[hybrid-online] step    7000 | avg reward    -169.7 | time     29s
+[hybrid-online] step    8000 | avg reward    -169.5 | time     33s
+[ckpt] online step 8000 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+[hybrid-online] step    9000 | avg reward    -169.9 | time     38s
+[hybrid-online] step   10000 | avg reward    -169.6 | time     43s
+[ckpt] online step 10000 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+[hybrid-online] step   11000 | avg reward    -169.6 | time     47s
+[hybrid-online] step   12000 | avg reward    -169.6 | time     52s
+[ckpt] online step 12000 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+[hybrid-online] step   13000 | avg reward    -169.7 | time     57s
+[hybrid-online] step   14000 | avg reward    -169.5 | time     61s
+[ckpt] online step 14000 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+[hybrid-online] step   15000 | avg reward    -169.8 | time     66s
+[hybrid-online] step   16000 | avg reward    -169.5 | time     71s
+[ckpt] online step 16000 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+[hybrid-online] step   17000 | avg reward    -169.5 | time     75s
+[hybrid-online] step   18000 | avg reward    -169.5 | time     80s
+[ckpt] online step 18000 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+[hybrid-online] step   19000 | avg reward    -169.7 | time     84s
+[hybrid-online] step   20000 | avg reward    -175.0 | time     89s
+[ckpt] online step 20000 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+[ckpt] done step 0 -> results/Pendulum-v1_hybrid_road_norm_s1_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 0
+Average Reward (last 3 evals): -171.4 | best: -169.5
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=83.3, online_env_s=2.4, mixer_s=0.2
+==================================================
+Saved outputs with prefix results/Pendulum-v1_hybrid_road_norm_s1_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode hybrid --mix road_norm --seed 1 --pretrained pretrained/Pendulum-v1_pretrain_s1.pt --outdir results --resume --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: hybrid/road_norm | seed: 2 | outdir: results
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+No checkpoint found; starting fresh
+Loaded 20000 offline transitions from ./offline_dataset_Pendulum-v1.pkl
+Loaded pretrained full state from pretrained/Pendulum-v1_pretrain_s2.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward    -188.5 | time      0s
+[ckpt] online step 0 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -188.3 | time      0s
+[hybrid-online] step    2000 | avg reward    -185.2 | time      5s
+[ckpt] online step 2000 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+[hybrid-online] step    3000 | avg reward    -185.5 | time      9s
+[hybrid-online] step    4000 | avg reward    -178.8 | time     13s
+[ckpt] online step 4000 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+[hybrid-online] step    5000 | avg reward    -178.7 | time     17s
+[hybrid-online] step    6000 | avg reward    -177.9 | time     22s
+[ckpt] online step 6000 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+[hybrid-online] step    7000 | avg reward    -179.7 | time     26s
+[hybrid-online] step    8000 | avg reward    -178.1 | time     30s
+[ckpt] online step 8000 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+[hybrid-online] step    9000 | avg reward    -179.2 | time     35s
+[hybrid-online] step   10000 | avg reward    -177.7 | time     39s
+[ckpt] online step 10000 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+[hybrid-online] step   11000 | avg reward    -179.0 | time     43s
+[hybrid-online] step   12000 | avg reward    -177.5 | time     48s
+[ckpt] online step 12000 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+[hybrid-online] step   13000 | avg reward    -170.3 | time     52s
+[hybrid-online] step   14000 | avg reward    -170.7 | time     56s
+[ckpt] online step 14000 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+[hybrid-online] step   15000 | avg reward    -169.8 | time     61s
+[hybrid-online] step   16000 | avg reward    -170.1 | time     65s
+[ckpt] online step 16000 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+[hybrid-online] step   17000 | avg reward    -169.6 | time     69s
+[hybrid-online] step   18000 | avg reward    -169.3 | time     74s
+[ckpt] online step 18000 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+[hybrid-online] step   19000 | avg reward    -169.1 | time     78s
+[hybrid-online] step   20000 | avg reward    -169.2 | time     83s
+[ckpt] online step 20000 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+[ckpt] done step 0 -> results/Pendulum-v1_hybrid_road_norm_s2_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 0
+Average Reward (last 3 evals): -169.2 | best: -169.1
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=77.4, online_env_s=2.2, mixer_s=0.2
+==================================================
+Saved outputs with prefix results/Pendulum-v1_hybrid_road_norm_s2_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode hybrid --mix road_norm --seed 2 --pretrained pretrained/Pendulum-v1_pretrain_s2.pt --outdir results --resume --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: hybrid/road_norm | seed: 3 | outdir: results
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+No checkpoint found; starting fresh
+Loaded 20000 offline transitions from ./offline_dataset_Pendulum-v1.pkl
+Loaded pretrained full state from pretrained/Pendulum-v1_pretrain_s3.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward    -188.6 | time      0s
+[ckpt] online step 0 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -188.5 | time      0s
+[hybrid-online] step    2000 | avg reward    -184.5 | time      5s
+[ckpt] online step 2000 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+[hybrid-online] step    3000 | avg reward    -185.2 | time      9s
+[hybrid-online] step    4000 | avg reward    -175.2 | time     14s
+[ckpt] online step 4000 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+[hybrid-online] step    5000 | avg reward    -176.1 | time     18s
+[hybrid-online] step    6000 | avg reward    -176.3 | time     23s
+[ckpt] online step 6000 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+[hybrid-online] step    7000 | avg reward    -175.6 | time     27s
+[hybrid-online] step    8000 | avg reward    -170.2 | time     31s
+[ckpt] online step 8000 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+[hybrid-online] step    9000 | avg reward    -175.6 | time     36s
+[hybrid-online] step   10000 | avg reward    -175.9 | time     40s
+[ckpt] online step 10000 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+[hybrid-online] step   11000 | avg reward    -177.1 | time     44s
+[hybrid-online] step   12000 | avg reward    -177.0 | time     49s
+[ckpt] online step 12000 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+[hybrid-online] step   13000 | avg reward    -175.9 | time     53s
+[hybrid-online] step   14000 | avg reward    -175.9 | time     58s
+[ckpt] online step 14000 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+[hybrid-online] step   15000 | avg reward    -177.7 | time     62s
+[hybrid-online] step   16000 | avg reward    -183.8 | time     66s
+[ckpt] online step 16000 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+[hybrid-online] step   17000 | avg reward    -176.5 | time     71s
+[hybrid-online] step   18000 | avg reward    -177.4 | time     75s
+[ckpt] online step 18000 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+[hybrid-online] step   19000 | avg reward    -177.1 | time     80s
+[hybrid-online] step   20000 | avg reward    -177.0 | time     84s
+[ckpt] online step 20000 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+[ckpt] done step 0 -> results/Pendulum-v1_hybrid_road_norm_s3_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 0
+Average Reward (last 3 evals): -177.2 | best: -170.2
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=78.5, online_env_s=2.3, mixer_s=0.2
+==================================================
+Saved outputs with prefix results/Pendulum-v1_hybrid_road_norm_s3_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode hybrid --mix road_norm --seed 3 --pretrained pretrained/Pendulum-v1_pretrain_s3.pt --outdir results --resume --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: hybrid/road_norm | seed: 4 | outdir: results
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+No checkpoint found; starting fresh
+Loaded 20000 offline transitions from ./offline_dataset_Pendulum-v1.pkl
+Loaded pretrained full state from pretrained/Pendulum-v1_pretrain_s4.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward    -188.1 | time      0s
+[ckpt] online step 0 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -188.1 | time      0s
+[hybrid-online] step    2000 | avg reward    -187.0 | time      5s
+[ckpt] online step 2000 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+[hybrid-online] step    3000 | avg reward    -187.4 | time     10s
+[hybrid-online] step    4000 | avg reward    -187.7 | time     14s
+[ckpt] online step 4000 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+[hybrid-online] step    5000 | avg reward    -185.9 | time     19s
+[hybrid-online] step    6000 | avg reward    -185.2 | time     24s
+[ckpt] online step 6000 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+[hybrid-online] step    7000 | avg reward    -187.9 | time     28s
+[hybrid-online] step    8000 | avg reward    -179.9 | time     33s
+[ckpt] online step 8000 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+[hybrid-online] step    9000 | avg reward    -185.6 | time     38s
+[hybrid-online] step   10000 | avg reward    -178.5 | time     42s
+[ckpt] online step 10000 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+[hybrid-online] step   11000 | avg reward    -178.0 | time     47s
+[hybrid-online] step   12000 | avg reward    -176.9 | time     51s
+[ckpt] online step 12000 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+[hybrid-online] step   13000 | avg reward    -176.5 | time     56s
+[hybrid-online] step   14000 | avg reward    -177.1 | time     61s
+[ckpt] online step 14000 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+[hybrid-online] step   15000 | avg reward    -177.7 | time     66s
+[hybrid-online] step   16000 | avg reward    -176.7 | time     70s
+[ckpt] online step 16000 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+[hybrid-online] step   17000 | avg reward    -178.2 | time     75s
+[hybrid-online] step   18000 | avg reward    -186.3 | time     80s
+[ckpt] online step 18000 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+[hybrid-online] step   19000 | avg reward    -177.5 | time     85s
+[hybrid-online] step   20000 | avg reward    -177.7 | time     90s
+[ckpt] online step 20000 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+[ckpt] done step 0 -> results/Pendulum-v1_hybrid_road_norm_s4_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 0
+Average Reward (last 3 evals): -180.5 | best: -176.5
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=84.0, online_env_s=2.4, mixer_s=0.2
+==================================================
+Saved outputs with prefix results/Pendulum-v1_hybrid_road_norm_s4_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode hybrid --mix road_norm --seed 4 --pretrained pretrained/Pendulum-v1_pretrain_s4.pt --outdir results --resume --device cpu --threads 4

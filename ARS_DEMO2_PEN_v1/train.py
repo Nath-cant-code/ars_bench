@@ -5,7 +5,7 @@
              (weights, target critic, optimisers) to <outdir>/<env>_pretrain_s<seed>.pt, shared by
              every hybrid run of that seed (load it with --pretrained).
   hybrid   : offline pretrain (or --pretrained <file>), then online fine-tuning; the offline/online
-             batch mix is set by --mix {static (50/50), td, td_inv, td_nosmooth, road}
+             batch mix is set by --mix {static (50/50), td, td_inv, td_nosmooth, road, road_norm}
              (see mixers.py).
 Outputs: <outdir>/<env>_<mode>_s<seed>_{ckpt.pt, metrics.json, curve.png, sac.pt}; hybrid runs use
 <env>_hybrid_<mix>_s<seed>_*.
@@ -153,7 +153,7 @@ def main():
                         "(weights only); skips pretraining")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--mix", default="static",
-                   choices=["static", "td", "td_inv", "td_nosmooth", "road"],
+                   choices=["static", "td", "td_inv", "td_nosmooth", "road", "road_norm"],
                    help="hybrid only: offline/online batch-mix controller (mixers.py)")
     p.add_argument("--mix_min", type=float, default=0.1, help="td*: minimum offline ratio")
     p.add_argument("--mix_max", type=float, default=0.5, help="td*: maximum offline ratio")

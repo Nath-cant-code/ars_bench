@@ -1,0 +1,53 @@
+root: /Users/nath/Projects/ars_bench | python: /Users/nath/Projects/ars_bench/.venv/bin/python
+== 1. code check / apply ==
+  ARS_DEMO2_PEN_v1/sac_agent.py: already up to date
+  ARS_DEMO2_BPW_v1/sac_agent.py: already up to date
+  ARS_DEMO2_PEN_v1/train.py: already up to date
+  ARS_DEMO2_BPW_v1/train.py: already up to date
+  ARS_DEMO2_PEN_v1/mixers.py: already up to date
+  ARS_DEMO2_BPW_v1/mixers.py: already up to date
+== 3. Pendulum hybrids: 5 methods x seeds [0, 1, 2, 3, 4], serial, CPU 4 threads ==
+  block seed 0: order ['static', 'road', 'td', 'td_inv', 'td_nosmooth']
+    static       seed 0: final -173.5 | online_total 110s (116s wall)
+    road         seed 0: final -170.5 | online_total 110s (116s wall)
+    td           seed 0: final -170.6 | online_total 111s (117s wall)
+    td_inv       seed 0: final -173.1 | online_total 109s (115s wall)
+    td_nosmooth  seed 0: final -170.4 | online_total 118s (124s wall)
+  block seed 1: order ['road', 'td', 'td_inv', 'td_nosmooth', 'static']
+    road         seed 1: final -169.8 | online_total 113s (119s wall)
+    td           seed 1: final -169.4 | online_total 117s (123s wall)
+    td_inv       seed 1: final -170.1 | online_total 120s (126s wall)
+    td_nosmooth  seed 1: final -172.9 | online_total 120s (126s wall)
+    static       seed 1: final -169.6 | online_total 117s (123s wall)
+  block seed 2: order ['td', 'td_inv', 'td_nosmooth', 'static', 'road']
+    td           seed 2: final -170.4 | online_total 119s (125s wall)
+    td_inv       seed 2: final -170.2 | online_total 110s (116s wall)
+    td_nosmooth  seed 2: final -170.1 | online_total 93s (98s wall)
+    static       seed 2: final -170.4 | online_total 92s (97s wall)
+    road         seed 2: final -169.9 | online_total 91s (97s wall)
+  block seed 3: order ['td_inv', 'td_nosmooth', 'static', 'road', 'td']
+    td_inv       seed 3: final -175.9 | online_total 92s (98s wall)
+    td_nosmooth  seed 3: final -172.3 | online_total 89s (95s wall)
+    static       seed 3: final -176.9 | online_total 91s (96s wall)
+    road         seed 3: final -174.5 | online_total 93s (98s wall)
+    td           seed 3: final -173.4 | online_total 89s (95s wall)
+  block seed 4: order ['td_nosmooth', 'static', 'road', 'td', 'td_inv']
+    td_nosmooth  seed 4: final -178.9 | online_total 90s (96s wall)
+    static       seed 4: final -177.8 | online_total 95s (101s wall)
+    road         seed 4: final -182.5 | online_total 94s (100s wall)
+    td           seed 4: final -177.5 | online_total 94s (99s wall)
+    td_inv       seed 4: final -176.1 | online_total 92s (98s wall)
+== PASTE BACK ==
+R_random=-1253.6 R_ref(last20)=-166.9; normalised = 100*(R-R_random)/(R_ref-R_random)
+method       n     final norm  post-pretrain   online_total_s   mixer_s  mean ratio resumed
+static       5     99.4+-0.3            98.0       101+-11.9       0.06           - 
+road         5     99.4+-0.5            98.0       100+-10.5       0.28           - 
+td           5     99.5+-0.3            98.0       106+-13.7       0.58       0.222 
+td_inv       5     99.4+-0.3            98.0       105+-12.3       0.56       0.369 
+td_nosmooth  5     99.4+-0.3            98.0       102+-15.7       0.55       0.223 
+road s0: periods=95 arm counts={0.1: 18, 0.2: 17, 0.3: 18, 0.4: 26, 0.5: 16} modal-arm share after warm-up=0.28 R_q range [0.59, 2.53]
+road s1: periods=95 arm counts={0.1: 17, 0.2: 26, 0.3: 18, 0.4: 20, 0.5: 14} modal-arm share after warm-up=0.28 R_q range [0.58, 2.51]
+road s2: periods=95 arm counts={0.1: 15, 0.2: 16, 0.3: 20, 0.4: 20, 0.5: 24} modal-arm share after warm-up=0.26 R_q range [0.63, 2.07]
+road s3: periods=95 arm counts={0.1: 18, 0.2: 18, 0.3: 22, 0.4: 24, 0.5: 13} modal-arm share after warm-up=0.26 R_q range [0.54, 2.49]
+road s4: periods=95 arm counts={0.1: 17, 0.2: 29, 0.3: 16, 0.4: 17, 0.5: 16} modal-arm share after warm-up=0.31 R_q range [0.69, 2.42]
+STEP 3 OK (hybrids)

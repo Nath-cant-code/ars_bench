@@ -1,0 +1,571 @@
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: online | seed: 0 | outdir: results_smoke
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+[online] step    1000 | avg reward    -106.1 | time      0s
+[ckpt] online step 1000 -> results_smoke/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step    2000 | avg reward     -80.1 | time      5s
+[ckpt] online step 2000 -> results_smoke/BipedalWalker-v3_online_s0_ckpt.pt
+[ckpt] done step 0 -> results_smoke/BipedalWalker-v3_online_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): not reached
+Solved (first step reaching 300.0): not reached
+Average Reward (last 3 evals): -93.1 | best: -80.1
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=6.9, online_env_s=0.5
+==================================================
+Saved outputs with prefix results_smoke/BipedalWalker-v3_online_s0_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 0 --outdir results_smoke --resume --device cpu --threads 4 --mode online --online_steps 2500 --start_steps 500 --update_after 1000 --eval_every 1000 --ckpt_every 1000 --eval_episodes 2
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: hybrid/static | seed: 0 | outdir: results_smoke
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+Loaded 300000 offline transitions from ./offline_dataset_BipedalWalker-v3.pkl
+Loaded pretrained full state from pretrained/BipedalWalker-v3_pretrain_s0.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward     -51.9 | time      0s
+[ckpt] online step 0 -> results_smoke/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step    1000 | avg reward     101.4 | time      1s
+[ckpt] online step 1000 -> results_smoke/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step    2000 | avg reward     110.4 | time      6s
+[ckpt] online step 2000 -> results_smoke/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[ckpt] done step 0 -> results_smoke/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): not reached
+Solved (first step reaching 300.0): not reached
+Average Reward (last 3 evals): 53.3 | best: 110.4
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=6.7, online_env_s=0.5, mixer_s=0.0
+==================================================
+Saved outputs with prefix results_smoke/BipedalWalker-v3_hybrid_static_s0_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 0 --outdir results_smoke --resume --device cpu --threads 4 --mode hybrid --mix static --pretrained pretrained/BipedalWalker-v3_pretrain_s0.pt --online_steps 2500 --hybrid_update_after 1000 --eval_every 1000 --ckpt_every 1000 --eval_episodes 2
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: hybrid/road | seed: 0 | outdir: results_smoke
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+Loaded 300000 offline transitions from ./offline_dataset_BipedalWalker-v3.pkl
+Loaded pretrained full state from pretrained/BipedalWalker-v3_pretrain_s0.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward     -51.9 | time      0s
+[ckpt] online step 0 -> results_smoke/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -128.0 | time      0s
+[ckpt] online step 1000 -> results_smoke/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step    2000 | avg reward     155.3 | time      6s
+[ckpt] online step 2000 -> results_smoke/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[ckpt] done step 0 -> results_smoke/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): not reached
+Solved (first step reaching 300.0): not reached
+Average Reward (last 3 evals): -8.2 | best: 155.3
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=7.7, online_env_s=0.5, mixer_s=0.0
+==================================================
+Saved outputs with prefix results_smoke/BipedalWalker-v3_hybrid_road_s0_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 0 --outdir results_smoke --resume --device cpu --threads 4 --mode hybrid --mix road --pretrained pretrained/BipedalWalker-v3_pretrain_s0.pt --online_steps 2500 --hybrid_update_after 1000 --eval_every 1000 --ckpt_every 1000 --eval_episodes 2
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: hybrid/td | seed: 0 | outdir: results_smoke
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+Loaded 300000 offline transitions from ./offline_dataset_BipedalWalker-v3.pkl
+Loaded pretrained full state from pretrained/BipedalWalker-v3_pretrain_s0.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward     -51.9 | time      0s
+[ckpt] online step 0 -> results_smoke/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -110.9 | time      0s
+[ckpt] online step 1000 -> results_smoke/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step    2000 | avg reward     281.2 | time      6s
+[ckpt] online step 2000 -> results_smoke/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[ckpt] done step 0 -> results_smoke/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): 2000
+Solved (first step reaching 300.0): not reached
+Average Reward (last 3 evals): 39.4 | best: 281.2
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=7.6, online_env_s=0.5, mixer_s=0.0
+Mean offline ratio: 0.295
+==================================================
+Saved outputs with prefix results_smoke/BipedalWalker-v3_hybrid_td_s0_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 0 --outdir results_smoke --resume --device cpu --threads 4 --mode hybrid --mix td --pretrained pretrained/BipedalWalker-v3_pretrain_s0.pt --online_steps 2500 --hybrid_update_after 1000 --eval_every 1000 --ckpt_every 1000 --eval_episodes 2
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: online | seed: 0 | outdir: results
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+[online] step    5000 | avg reward    -111.9 | time      1s
+[online] step   10000 | avg reward     -90.9 | time      2s
+[ckpt] online step 10000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step   15000 | avg reward    -117.6 | time     28s
+[online] step   20000 | avg reward    -116.1 | time     53s
+[ckpt] online step 20000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step   25000 | avg reward     -52.1 | time     81s
+[online] step   30000 | avg reward    -102.2 | time    106s
+[ckpt] online step 30000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step   35000 | avg reward     -98.9 | time    132s
+[online] step   40000 | avg reward    -115.0 | time    157s
+[ckpt] online step 40000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step   45000 | avg reward     -88.8 | time    186s
+[online] step   50000 | avg reward    -120.0 | time    213s
+[ckpt] online step 50000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step   55000 | avg reward    -119.0 | time    242s
+[online] step   60000 | avg reward     -64.8 | time    270s
+[ckpt] online step 60000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step   65000 | avg reward     -54.7 | time    301s
+[online] step   70000 | avg reward    -104.2 | time    328s
+[ckpt] online step 70000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step   75000 | avg reward     -56.6 | time    357s
+[online] step   80000 | avg reward     -70.9 | time    387s
+[ckpt] online step 80000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step   85000 | avg reward     -82.5 | time    417s
+[online] step   90000 | avg reward     -62.8 | time    447s
+[ckpt] online step 90000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step   95000 | avg reward     -88.7 | time    475s
+[online] step  100000 | avg reward     -83.9 | time    504s
+[ckpt] online step 100000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step  105000 | avg reward     -59.4 | time    535s
+[online] step  110000 | avg reward     -43.5 | time    564s
+[ckpt] online step 110000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step  115000 | avg reward     -59.8 | time    594s
+[online] step  120000 | avg reward     -32.4 | time    623s
+[ckpt] online step 120000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step  125000 | avg reward     -25.8 | time    653s
+[online] step  130000 | avg reward     -59.5 | time    684s
+[ckpt] online step 130000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step  135000 | avg reward     -21.4 | time    714s
+[online] step  140000 | avg reward     103.4 | time    744s
+[ckpt] online step 140000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[online] step  145000 | avg reward      77.4 | time    774s
+[online] step  150000 | avg reward      -5.9 | time    803s
+[ckpt] online step 150000 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+[ckpt] done step 0 -> results/BipedalWalker-v3_online_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): not reached
+Solved (first step reaching 300.0): not reached
+Average Reward (last 3 evals): 58.3 | best: 103.4
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=718.3, online_env_s=37.4
+==================================================
+Saved outputs with prefix results/BipedalWalker-v3_online_s0_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 0 --outdir results --resume --device cpu --threads 4 --mode online
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: hybrid/static | seed: 0 | outdir: results
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+Loaded 300000 offline transitions from ./offline_dataset_BipedalWalker-v3.pkl
+Loaded pretrained full state from pretrained/BipedalWalker-v3_pretrain_s0.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward      -5.8 | time      1s
+[ckpt] online step 0 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step    5000 | avg reward     197.9 | time     23s
+[hybrid-online] step   10000 | avg reward    -102.5 | time     49s
+[ckpt] online step 10000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step   15000 | avg reward     223.7 | time     76s
+[hybrid-online] step   20000 | avg reward     299.7 | time    103s
+[ckpt] online step 20000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step   25000 | avg reward     302.6 | time    131s
+[hybrid-online] step   30000 | avg reward     302.1 | time    160s
+[ckpt] online step 30000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step   35000 | avg reward     304.5 | time    188s
+[hybrid-online] step   40000 | avg reward     311.2 | time    215s
+[ckpt] online step 40000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step   45000 | avg reward     306.5 | time    243s
+[hybrid-online] step   50000 | avg reward     312.1 | time    271s
+[ckpt] online step 50000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step   55000 | avg reward     311.0 | time    299s
+[hybrid-online] step   60000 | avg reward     312.1 | time    327s
+[ckpt] online step 60000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step   65000 | avg reward     309.8 | time    352s
+[hybrid-online] step   70000 | avg reward     310.6 | time    378s
+[ckpt] online step 70000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step   75000 | avg reward     309.2 | time    403s
+[hybrid-online] step   80000 | avg reward     306.8 | time    429s
+[ckpt] online step 80000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step   85000 | avg reward     311.0 | time    454s
+[hybrid-online] step   90000 | avg reward     312.6 | time    479s
+[ckpt] online step 90000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step   95000 | avg reward     310.1 | time    505s
+[hybrid-online] step  100000 | avg reward     313.0 | time    530s
+[ckpt] online step 100000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step  105000 | avg reward     310.7 | time    558s
+[hybrid-online] step  110000 | avg reward     313.9 | time    587s
+[ckpt] online step 110000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step  115000 | avg reward     311.2 | time    616s
+[hybrid-online] step  120000 | avg reward     311.9 | time    646s
+[ckpt] online step 120000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step  125000 | avg reward     313.3 | time    679s
+[hybrid-online] step  130000 | avg reward     313.7 | time    708s
+[ckpt] online step 130000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step  135000 | avg reward     313.2 | time    736s
+[hybrid-online] step  140000 | avg reward     309.6 | time    765s
+[ckpt] online step 140000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[hybrid-online] step  145000 | avg reward     313.9 | time    794s
+[hybrid-online] step  150000 | avg reward     311.7 | time    825s
+[ckpt] online step 150000 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+[ckpt] done step 0 -> results/BipedalWalker-v3_hybrid_static_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): 15000
+Solved (first step reaching 300.0): 25000
+Average Reward (last 3 evals): 311.7 | best: 313.9
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=748.6, online_env_s=37.2, mixer_s=0.4
+==================================================
+Saved outputs with prefix results/BipedalWalker-v3_hybrid_static_s0_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 0 --outdir results --resume --device cpu --threads 4 --mode hybrid --mix static --pretrained pretrained/BipedalWalker-v3_pretrain_s0.pt
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: hybrid/road | seed: 0 | outdir: results
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+Loaded 300000 offline transitions from ./offline_dataset_BipedalWalker-v3.pkl
+Loaded pretrained full state from pretrained/BipedalWalker-v3_pretrain_s0.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward      -5.8 | time      1s
+[ckpt] online step 0 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step    5000 | avg reward     -39.0 | time     21s
+[hybrid-online] step   10000 | avg reward     171.9 | time     47s
+[ckpt] online step 10000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step   15000 | avg reward     135.0 | time     72s
+[hybrid-online] step   20000 | avg reward     249.1 | time     98s
+[ckpt] online step 20000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step   25000 | avg reward     249.6 | time    123s
+[hybrid-online] step   30000 | avg reward     312.2 | time    149s
+[ckpt] online step 30000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step   35000 | avg reward     294.1 | time    175s
+[hybrid-online] step   40000 | avg reward     277.1 | time    201s
+[ckpt] online step 40000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step   45000 | avg reward     312.6 | time    228s
+[hybrid-online] step   50000 | avg reward     309.9 | time    254s
+[ckpt] online step 50000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step   55000 | avg reward     312.5 | time    284s
+[hybrid-online] step   60000 | avg reward     314.3 | time    310s
+[ckpt] online step 60000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step   65000 | avg reward     309.3 | time    336s
+[hybrid-online] step   70000 | avg reward     310.4 | time    362s
+[ckpt] online step 70000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step   75000 | avg reward     310.8 | time    387s
+[hybrid-online] step   80000 | avg reward     313.1 | time    413s
+[ckpt] online step 80000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step   85000 | avg reward     311.9 | time    439s
+[hybrid-online] step   90000 | avg reward     310.7 | time    465s
+[ckpt] online step 90000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step   95000 | avg reward     313.0 | time    492s
+[hybrid-online] step  100000 | avg reward     311.4 | time    519s
+[ckpt] online step 100000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step  105000 | avg reward     255.4 | time    546s
+[hybrid-online] step  110000 | avg reward     311.2 | time    573s
+[ckpt] online step 110000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step  115000 | avg reward     312.2 | time    600s
+[hybrid-online] step  120000 | avg reward     308.9 | time    627s
+[ckpt] online step 120000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step  125000 | avg reward     312.2 | time    654s
+[hybrid-online] step  130000 | avg reward     312.0 | time    680s
+[ckpt] online step 130000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step  135000 | avg reward     313.7 | time    707s
+[hybrid-online] step  140000 | avg reward     232.1 | time    734s
+[ckpt] online step 140000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[hybrid-online] step  145000 | avg reward     232.3 | time    760s
+[hybrid-online] step  150000 | avg reward     249.3 | time    787s
+[ckpt] online step 150000 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+[ckpt] done step 0 -> results/BipedalWalker-v3_hybrid_road_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): 20000
+Solved (first step reaching 300.0): 30000
+Average Reward (last 3 evals): 237.9 | best: 314.3
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=716.4, online_env_s=34.2, mixer_s=2.1
+==================================================
+Saved outputs with prefix results/BipedalWalker-v3_hybrid_road_s0_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 0 --outdir results --resume --device cpu --threads 4 --mode hybrid --mix road --pretrained pretrained/BipedalWalker-v3_pretrain_s0.pt
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: hybrid/td | seed: 0 | outdir: results
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+Loaded 300000 offline transitions from ./offline_dataset_BipedalWalker-v3.pkl
+Loaded pretrained full state from pretrained/BipedalWalker-v3_pretrain_s0.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward      -5.8 | time      1s
+[ckpt] online step 0 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step    5000 | avg reward     154.1 | time     22s
+[hybrid-online] step   10000 | avg reward      -7.2 | time     48s
+[ckpt] online step 10000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   15000 | avg reward     281.9 | time     75s
+[hybrid-online] step   20000 | avg reward      98.5 | time    100s
+[ckpt] online step 20000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   25000 | avg reward     271.4 | time    127s
+[hybrid-online] step   30000 | avg reward     312.6 | time    153s
+[ckpt] online step 30000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   35000 | avg reward     312.1 | time    178s
+[hybrid-online] step   40000 | avg reward     312.8 | time    204s
+[ckpt] online step 40000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   45000 | avg reward     314.0 | time    230s
+[hybrid-online] step   50000 | avg reward     293.0 | time    256s
+[ckpt] online step 50000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   55000 | avg reward     312.0 | time    281s
+[hybrid-online] step   60000 | avg reward     312.5 | time    307s
+[ckpt] online step 60000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   65000 | avg reward     313.5 | time    333s
+[hybrid-online] step   70000 | avg reward     266.8 | time    359s
+[ckpt] online step 70000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   75000 | avg reward     313.0 | time    385s
+[hybrid-online] step   80000 | avg reward     314.5 | time    412s
+[ckpt] online step 80000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   85000 | avg reward     312.1 | time    440s
+[hybrid-online] step   90000 | avg reward     313.7 | time    467s
+[ckpt] online step 90000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   95000 | avg reward     315.4 | time    493s
+[hybrid-online] step  100000 | avg reward     282.2 | time    521s
+[ckpt] online step 100000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step  105000 | avg reward     314.5 | time    547s
+[hybrid-online] step  110000 | avg reward     313.5 | time    575s
+[ckpt] online step 110000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step  115000 | avg reward     313.3 | time    603s
+[hybrid-online] step  120000 | avg reward     318.0 | time    630s
+[ckpt] online step 120000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step  125000 | avg reward     318.6 | time    657s
+[hybrid-online] step  130000 | avg reward     318.7 | time    685s
+[ckpt] online step 130000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step  135000 | avg reward     312.8 | time    712s
+[hybrid-online] step  140000 | avg reward     312.9 | time    739s
+[ckpt] online step 140000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step  145000 | avg reward     313.8 | time    769s
+[hybrid-online] step  150000 | avg reward     317.2 | time    797s
+[ckpt] online step 150000 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[ckpt] done step 0 -> results/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): 15000
+Solved (first step reaching 300.0): 30000
+Average Reward (last 3 evals): 314.6 | best: 318.7
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=725.7, online_env_s=34.4, mixer_s=3.3
+Mean offline ratio: 0.279
+==================================================
+Saved outputs with prefix results/BipedalWalker-v3_hybrid_td_s0_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 0 --outdir results --resume --device cpu --threads 4 --mode hybrid --mix td --pretrained pretrained/BipedalWalker-v3_pretrain_s0.pt
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: hybrid/static | seed: 1 | outdir: results
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+Loaded 300000 offline transitions from ./offline_dataset_BipedalWalker-v3.pkl
+Loaded pretrained full state from pretrained/BipedalWalker-v3_pretrain_s1.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward     102.2 | time      1s
+[ckpt] online step 0 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step    5000 | avg reward     134.3 | time     21s
+[hybrid-online] step   10000 | avg reward     261.4 | time     47s
+[ckpt] online step 10000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step   15000 | avg reward     174.2 | time     71s
+[hybrid-online] step   20000 | avg reward     143.1 | time     96s
+[ckpt] online step 20000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step   25000 | avg reward     248.8 | time    124s
+[hybrid-online] step   30000 | avg reward     285.8 | time    151s
+[ckpt] online step 30000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step   35000 | avg reward     253.1 | time    179s
+[hybrid-online] step   40000 | avg reward     273.8 | time    205s
+[ckpt] online step 40000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step   45000 | avg reward     280.5 | time    233s
+[hybrid-online] step   50000 | avg reward     309.0 | time    260s
+[ckpt] online step 50000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step   55000 | avg reward     264.2 | time    287s
+[hybrid-online] step   60000 | avg reward     313.8 | time    313s
+[ckpt] online step 60000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step   65000 | avg reward     311.7 | time    339s
+[hybrid-online] step   70000 | avg reward     315.0 | time    365s
+[ckpt] online step 70000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step   75000 | avg reward     310.7 | time    391s
+[hybrid-online] step   80000 | avg reward     313.0 | time    418s
+[ckpt] online step 80000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step   85000 | avg reward     313.2 | time    444s
+[hybrid-online] step   90000 | avg reward     269.1 | time    470s
+[ckpt] online step 90000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step   95000 | avg reward     293.6 | time    497s
+[hybrid-online] step  100000 | avg reward     311.5 | time    527s
+[ckpt] online step 100000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step  105000 | avg reward     296.4 | time    558s
+[hybrid-online] step  110000 | avg reward     283.2 | time    586s
+[ckpt] online step 110000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step  115000 | avg reward     315.2 | time    614s
+[hybrid-online] step  120000 | avg reward     315.5 | time    642s
+[ckpt] online step 120000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step  125000 | avg reward     297.7 | time    670s
+[hybrid-online] step  130000 | avg reward     310.6 | time    701s
+[ckpt] online step 130000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step  135000 | avg reward     289.5 | time    731s
+[hybrid-online] step  140000 | avg reward     312.4 | time    759s
+[ckpt] online step 140000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[hybrid-online] step  145000 | avg reward     281.3 | time    787s
+[hybrid-online] step  150000 | avg reward     314.8 | time    815s
+[ckpt] online step 150000 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+[ckpt] done step 0 -> results/BipedalWalker-v3_hybrid_static_s1_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): 10000
+Solved (first step reaching 300.0): 50000
+Average Reward (last 3 evals): 302.8 | best: 315.5
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=744.1, online_env_s=36.0, mixer_s=0.4
+==================================================
+Saved outputs with prefix results/BipedalWalker-v3_hybrid_static_s1_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 1 --outdir results --resume --device cpu --threads 4 --mode hybrid --mix static --pretrained pretrained/BipedalWalker-v3_pretrain_s1.pt
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: hybrid/road | seed: 1 | outdir: results
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+Loaded 300000 offline transitions from ./offline_dataset_BipedalWalker-v3.pkl
+Loaded pretrained full state from pretrained/BipedalWalker-v3_pretrain_s1.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward     102.2 | time      1s
+[ckpt] online step 0 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step    5000 | avg reward     -42.6 | time     24s
+[hybrid-online] step   10000 | avg reward      16.2 | time     50s
+[ckpt] online step 10000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step   15000 | avg reward     252.2 | time     76s
+[hybrid-online] step   20000 | avg reward     310.3 | time    102s
+[ckpt] online step 20000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step   25000 | avg reward     308.6 | time    129s
+[hybrid-online] step   30000 | avg reward     254.0 | time    154s
+[ckpt] online step 30000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step   35000 | avg reward     274.6 | time    181s
+[hybrid-online] step   40000 | avg reward     180.2 | time    207s
+[ckpt] online step 40000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step   45000 | avg reward     292.5 | time    234s
+[hybrid-online] step   50000 | avg reward     292.8 | time    261s
+[ckpt] online step 50000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step   55000 | avg reward     310.8 | time    288s
+[hybrid-online] step   60000 | avg reward     308.3 | time    315s
+[ckpt] online step 60000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step   65000 | avg reward     300.1 | time    340s
+[hybrid-online] step   70000 | avg reward     311.7 | time    366s
+[ckpt] online step 70000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step   75000 | avg reward     258.7 | time    392s
+[hybrid-online] step   80000 | avg reward     235.1 | time    417s
+[ckpt] online step 80000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step   85000 | avg reward     315.1 | time    444s
+[hybrid-online] step   90000 | avg reward     263.0 | time    470s
+[ckpt] online step 90000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step   95000 | avg reward     317.4 | time    495s
+[hybrid-online] step  100000 | avg reward     310.8 | time    522s
+[ckpt] online step 100000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step  105000 | avg reward     315.8 | time    548s
+[hybrid-online] step  110000 | avg reward     292.6 | time    575s
+[ckpt] online step 110000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step  115000 | avg reward     313.3 | time    601s
+[hybrid-online] step  120000 | avg reward     319.3 | time    627s
+[ckpt] online step 120000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step  125000 | avg reward     296.2 | time    652s
+[hybrid-online] step  130000 | avg reward     317.9 | time    677s
+[ckpt] online step 130000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step  135000 | avg reward     295.8 | time    703s
+[hybrid-online] step  140000 | avg reward     315.6 | time    729s
+[ckpt] online step 140000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[hybrid-online] step  145000 | avg reward     313.9 | time    755s
+[hybrid-online] step  150000 | avg reward     315.2 | time    781s
+[ckpt] online step 150000 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+[ckpt] done step 0 -> results/BipedalWalker-v3_hybrid_road_s1_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): 15000
+Solved (first step reaching 300.0): 20000
+Average Reward (last 3 evals): 314.9 | best: 319.3
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=711.3, online_env_s=34.5, mixer_s=2.0
+==================================================
+Saved outputs with prefix results/BipedalWalker-v3_hybrid_road_s1_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 1 --outdir results --resume --device cpu --threads 4 --mode hybrid --mix road --pretrained pretrained/BipedalWalker-v3_pretrain_s1.pt
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: hybrid/td | seed: 1 | outdir: results
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+Loaded 300000 offline transitions from ./offline_dataset_BipedalWalker-v3.pkl
+Loaded pretrained full state from pretrained/BipedalWalker-v3_pretrain_s1.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward     102.2 | time      1s
+[ckpt] online step 0 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step    5000 | avg reward      43.9 | time     22s
+[hybrid-online] step   10000 | avg reward     305.4 | time     48s
+[ckpt] online step 10000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   15000 | avg reward     239.1 | time     75s
+[hybrid-online] step   20000 | avg reward     241.4 | time    102s
+[ckpt] online step 20000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   25000 | avg reward     196.7 | time    128s
+[hybrid-online] step   30000 | avg reward     232.1 | time    154s
+[ckpt] online step 30000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   35000 | avg reward     228.1 | time    180s
+[hybrid-online] step   40000 | avg reward     308.7 | time    205s
+[ckpt] online step 40000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   45000 | avg reward     236.7 | time    231s
+[hybrid-online] step   50000 | avg reward     309.6 | time    256s
+[ckpt] online step 50000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   55000 | avg reward     226.9 | time    281s
+[hybrid-online] step   60000 | avg reward     262.6 | time    306s
+[ckpt] online step 60000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   65000 | avg reward     275.2 | time    332s
+[hybrid-online] step   70000 | avg reward     305.1 | time    358s
+[ckpt] online step 70000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   75000 | avg reward     308.2 | time    384s
+[hybrid-online] step   80000 | avg reward     310.0 | time    410s
+[ckpt] online step 80000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   85000 | avg reward     305.8 | time    437s
+[hybrid-online] step   90000 | avg reward     309.0 | time    465s
+[ckpt] online step 90000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   95000 | avg reward     308.3 | time    491s
+[hybrid-online] step  100000 | avg reward     256.8 | time    517s
+[ckpt] online step 100000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step  105000 | avg reward     311.3 | time    543s
+[hybrid-online] step  110000 | avg reward     312.8 | time    570s
+[ckpt] online step 110000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step  115000 | avg reward     313.8 | time    596s
+[hybrid-online] step  120000 | avg reward     316.9 | time    622s
+[ckpt] online step 120000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step  125000 | avg reward     311.5 | time    649s
+[hybrid-online] step  130000 | avg reward     312.2 | time    676s
+[ckpt] online step 130000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step  135000 | avg reward     313.1 | time    704s
+[hybrid-online] step  140000 | avg reward     271.2 | time    731s
+[ckpt] online step 140000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step  145000 | avg reward     272.8 | time    758s
+[hybrid-online] step  150000 | avg reward     242.1 | time    784s
+[ckpt] online step 150000 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[ckpt] done step 0 -> results/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): 10000
+Solved (first step reaching 300.0): 10000
+Average Reward (last 3 evals): 262.0 | best: 316.9
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=714.2, online_env_s=34.4, mixer_s=3.4
+Mean offline ratio: 0.286
+==================================================
+Saved outputs with prefix results/BipedalWalker-v3_hybrid_td_s1_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 1 --outdir results --resume --device cpu --threads 4 --mode hybrid --mix td --pretrained pretrained/BipedalWalker-v3_pretrain_s1.pt
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: online | seed: 1 | outdir: results
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+No checkpoint found; starting fresh
+[online] step    5000 | avg reward      -7.0 | time      3s
+[online] step   10000 | avg reward      -0.7 | time      6s
+[ckpt] online step 10000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step   15000 | avg reward     -47.1 | time     31s
+[online] step   20000 | avg reward    -109.4 | time     55s
+[ckpt] online step 20000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step   25000 | avg reward    -124.5 | time     81s
+[online] step   30000 | avg reward    -102.2 | time    105s
+[ckpt] online step 30000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step   35000 | avg reward    -106.1 | time    129s
+[online] step   40000 | avg reward    -133.1 | time    155s
+[ckpt] online step 40000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step   45000 | avg reward     -95.6 | time    180s
+[online] step   50000 | avg reward    -119.4 | time    204s
+[ckpt] online step 50000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step   55000 | avg reward    -100.0 | time    231s
+[online] step   60000 | avg reward     -32.6 | time    257s
+[ckpt] online step 60000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step   65000 | avg reward     -51.2 | time    284s
+[online] step   70000 | avg reward     -47.9 | time    311s
+[ckpt] online step 70000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step   75000 | avg reward     -54.5 | time    337s
+[online] step   80000 | avg reward    -100.0 | time    361s
+[ckpt] online step 80000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step   85000 | avg reward     -40.9 | time    388s
+[online] step   90000 | avg reward     -29.1 | time    415s
+[ckpt] online step 90000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step   95000 | avg reward     -49.9 | time    443s
+[online] step  100000 | avg reward     109.4 | time    468s
+[ckpt] online step 100000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step  105000 | avg reward     120.8 | time    495s
+[online] step  110000 | avg reward     179.2 | time    520s
+[ckpt] online step 110000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step  115000 | avg reward     222.5 | time    546s
+[online] step  120000 | avg reward     217.0 | time    571s
+[ckpt] online step 120000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step  125000 | avg reward     246.6 | time    597s
+[online] step  130000 | avg reward     258.6 | time    623s
+[ckpt] online step 130000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step  135000 | avg reward     263.4 | time    649s
+[online] step  140000 | avg reward     271.1 | time    677s
+[ckpt] online step 140000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[online] step  145000 | avg reward     266.1 | time    705s
+[online] step  150000 | avg reward     268.8 | time    731s
+[ckpt] online step 150000 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+[ckpt] done step 0 -> results/BipedalWalker-v3_online_s1_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): 115000
+Solved (first step reaching 300.0): not reached
+Average Reward (last 3 evals): 268.6 | best: 271.1
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=645.8, online_env_s=33.7
+==================================================
+Saved outputs with prefix results/BipedalWalker-v3_online_s1_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --seed 1 --outdir results --resume --device cpu --threads 4 --mode online

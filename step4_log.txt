@@ -1,0 +1,30 @@
+python: /Users/nath/Projects/ars_bench/.venv/bin/python
+== pre-flight ==
+  seed 0: post-pretrain eval -22.4 = 20.1 normalised
+  seed 1: post-pretrain eval 62.9 = 42.6 normalised
+  R_random=-99.0 R_ref(last100)=281.2
+== full: ['online', 'static', 'road', 'td'] x seeds [0, 1], 150k steps each, serial ==
+  block seed 0: order ['online', 'static', 'road', 'td']
+    online  seed 0: final 58.3 best 103.4 | online_total 756s (13.4 min wall)
+    static  seed 0: final 311.7 best 313.9 | online_total 786s (13.8 min wall)
+    road    seed 0: final 237.9 best 314.3 | online_total 751s (13.2 min wall)
+    td      seed 0: final 314.6 best 318.7 | online_total 760s (13.3 min wall)
+  block seed 1: order ['static', 'road', 'td', 'online']
+    static  seed 1: final 302.8 best 315.5 | online_total 780s (13.6 min wall)
+    road    seed 1: final 314.9 best 319.3 | online_total 746s (13.1 min wall)
+    td      seed 1: final 262.0 best 316.9 | online_total 749s (13.1 min wall)
+    online  seed 1: final 268.6 best 271.1 | online_total 679s (12.2 min wall)
+== PASTE BACK ==
+R_random=-99.0 R_ref(last100)=281.2; normalised = 100*(R-R_random)/(R_ref-R_random)
+method   seed  post-pre   final    best  norm fin  first>=200  sustained  online_total_s  mixer_s  ratio
+online      0       nan    58.3   103.4      41.4        None       None             756      0.0      -
+online      1       nan   268.6   271.1      96.7      115000     120000             679      0.0      -
+static      0      -5.8   311.7   313.9     108.0       15000      25000             786      0.4      -
+static      1     102.2   302.8   315.5     105.7       10000      30000             780      0.4      -
+road        0      -5.8   237.9   314.3      88.6       20000      25000             751      2.1      -
+road        1     102.2   314.9   319.3     108.9       15000      25000             746      2.0      -
+td          0      -5.8   314.6   318.7     108.8       15000      25000             760      3.3  0.279
+td          1     102.2   262.0   316.9      95.0       10000      20000             749      3.4  0.286
+road s0: periods=745 counts={0.1: 151, 0.2: 152, 0.3: 152, 0.4: 146, 0.5: 144} modal share=0.20 R_q [-0.06,0.31] mean R_q/arm={0.1: 0.14, 0.2: 0.14, 0.3: 0.14, 0.4: 0.14, 0.5: 0.13}
+road s1: periods=745 counts={0.1: 149, 0.2: 152, 0.3: 149, 0.4: 145, 0.5: 150} modal share=0.20 R_q [-0.07,0.42] mean R_q/arm={0.1: 0.17, 0.2: 0.17, 0.3: 0.17, 0.4: 0.16, 0.5: 0.17}
+STEP 4 OK

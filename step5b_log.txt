@@ -1,0 +1,16 @@
+root: /Users/nath/Projects/ars_bench | python: /Users/nath/Projects/ars_bench/.venv/bin/python
+== 1. code check / apply ==
+  ARS_DEMO2_PEN_v1/mixers.py: up to date
+  ARS_DEMO2_BPW_v1/mixers.py: up to date
+  ARS_DEMO2_PEN_v1/train.py: up to date
+  ARS_DEMO2_BPW_v1/train.py: up to date
+  ars_bench/analyze.py: up to date
+== 3. road_norm runs (serial, CPU, 4 threads; not part of the RQ1 timing blocks) ==
+  BipedalWalker-v3 road_norm s0: final 305.1 best 316.8 | arm counts {0.1: 51, 0.2: 51, 0.3: 70, 0.4: 513, 0.5: 60} | 16.8 min
+  BipedalWalker-v3 road_norm s1: final 319.5 best 320.9 | arm counts {0.1: 318, 0.2: 51, 0.3: 74, 0.4: 266, 0.5: 36} | 12.5 min
+  Pendulum-v1 road_norm s0: final -170.7 best -170.5 | arm counts {0.1: 42, 0.2: 13, 0.3: 7, 0.4: 11, 0.5: 22} | 1.4 min
+  Pendulum-v1 road_norm s1: final -171.4 best -169.5 | arm counts {0.1: 11, 0.2: 13, 0.3: 41, 0.4: 13, 0.5: 17} | 1.5 min
+  Pendulum-v1 road_norm s2: final -169.2 best -169.1 | arm counts {0.1: 17, 0.2: 19, 0.3: 23, 0.4: 27, 0.5: 9} | 1.4 min
+  Pendulum-v1 road_norm s3: final -177.2 best -170.2 | arm counts {0.1: 26, 0.2: 24, 0.3: 19, 0.4: 13, 0.5: 13} | 1.4 min
+  Pendulum-v1 road_norm s4: final -180.5 best -176.5 | arm counts {0.1: 8, 0.2: 29, 0.3: 6, 0.4: 13, 0.5: 39} | 1.5 min
+STEP 5 OK (runs)
