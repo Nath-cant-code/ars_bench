@@ -1,0 +1,210 @@
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode online --seed 0 --outdir results --resume --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: online | seed: 0 | outdir: results
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+No checkpoint found; starting fresh
+[online] step    1000 | avg reward   -1493.5 | time      0s
+[online] step    2000 | avg reward   -1728.6 | time      6s
+[ckpt] online step 2000 -> results/Pendulum-v1_online_s0_ckpt.pt
+[online] step    3000 | avg reward   -1005.2 | time     12s
+[online] step    4000 | avg reward    -246.0 | time     18s
+[ckpt] online step 4000 -> results/Pendulum-v1_online_s0_ckpt.pt
+[online] step    5000 | avg reward    -201.8 | time     24s
+[online] step    6000 | avg reward    -247.2 | time     30s
+[ckpt] online step 6000 -> results/Pendulum-v1_online_s0_ckpt.pt
+[online] step    7000 | avg reward    -286.9 | time     37s
+[online] step    8000 | avg reward    -202.5 | time     43s
+[ckpt] online step 8000 -> results/Pendulum-v1_online_s0_ckpt.pt
+[online] step    9000 | avg reward    -188.5 | time     50s
+[online] step   10000 | avg reward    -188.1 | time     57s
+[ckpt] online step 10000 -> results/Pendulum-v1_online_s0_ckpt.pt
+[online] step   11000 | avg reward    -186.8 | time     63s
+[online] step   12000 | avg reward    -186.5 | time     69s
+[ckpt] online step 12000 -> results/Pendulum-v1_online_s0_ckpt.pt
+[online] step   13000 | avg reward    -186.7 | time     75s
+[online] step   14000 | avg reward    -187.1 | time     81s
+[ckpt] online step 14000 -> results/Pendulum-v1_online_s0_ckpt.pt
+[online] step   15000 | avg reward    -185.4 | time     87s
+[online] step   16000 | avg reward    -185.8 | time     93s
+[ckpt] online step 16000 -> results/Pendulum-v1_online_s0_ckpt.pt
+[online] step   17000 | avg reward    -185.2 | time     99s
+[online] step   18000 | avg reward    -175.6 | time    105s
+[ckpt] online step 18000 -> results/Pendulum-v1_online_s0_ckpt.pt
+[online] step   19000 | avg reward    -184.5 | time    111s
+[online] step   20000 | avg reward    -179.5 | time    117s
+[ckpt] online step 20000 -> results/Pendulum-v1_online_s0_ckpt.pt
+[ckpt] done step 0 -> results/Pendulum-v1_online_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 4000
+Average Reward (last 3 evals): -179.9 | best: -175.6
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=109.5, online_env_s=3.9
+==================================================
+Saved outputs with prefix results/Pendulum-v1_online_s0_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode online --seed 1 --outdir results --resume --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: online | seed: 1 | outdir: results
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+No checkpoint found; starting fresh
+[online] step    1000 | avg reward   -1532.6 | time      0s
+[online] step    2000 | avg reward   -1746.9 | time      6s
+[ckpt] online step 2000 -> results/Pendulum-v1_online_s1_ckpt.pt
+[online] step    3000 | avg reward   -1128.9 | time     12s
+[online] step    4000 | avg reward    -274.1 | time     18s
+[ckpt] online step 4000 -> results/Pendulum-v1_online_s1_ckpt.pt
+[online] step    5000 | avg reward    -207.0 | time     24s
+[online] step    6000 | avg reward    -208.2 | time     30s
+[ckpt] online step 6000 -> results/Pendulum-v1_online_s1_ckpt.pt
+[online] step    7000 | avg reward    -319.7 | time     36s
+[online] step    8000 | avg reward    -200.2 | time     42s
+[ckpt] online step 8000 -> results/Pendulum-v1_online_s1_ckpt.pt
+[online] step    9000 | avg reward    -200.8 | time     48s
+[online] step   10000 | avg reward    -187.7 | time     54s
+[ckpt] online step 10000 -> results/Pendulum-v1_online_s1_ckpt.pt
+[online] step   11000 | avg reward    -186.9 | time     60s
+[online] step   12000 | avg reward    -187.6 | time     66s
+[ckpt] online step 12000 -> results/Pendulum-v1_online_s1_ckpt.pt
+[online] step   13000 | avg reward    -188.5 | time     72s
+[online] step   14000 | avg reward    -186.2 | time     78s
+[ckpt] online step 14000 -> results/Pendulum-v1_online_s1_ckpt.pt
+[online] step   15000 | avg reward    -186.2 | time     85s
+[online] step   16000 | avg reward    -185.9 | time     91s
+[ckpt] online step 16000 -> results/Pendulum-v1_online_s1_ckpt.pt
+[online] step   17000 | avg reward    -186.2 | time     97s
+[online] step   18000 | avg reward    -185.3 | time    102s
+[ckpt] online step 18000 -> results/Pendulum-v1_online_s1_ckpt.pt
+[online] step   19000 | avg reward    -186.7 | time    108s
+[online] step   20000 | avg reward    -186.8 | time    114s
+[ckpt] online step 20000 -> results/Pendulum-v1_online_s1_ckpt.pt
+[ckpt] done step 0 -> results/Pendulum-v1_online_s1_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 5000
+Average Reward (last 3 evals): -186.2 | best: -185.3
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=107.3, online_env_s=3.7
+==================================================
+Saved outputs with prefix results/Pendulum-v1_online_s1_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode online --seed 2 --outdir results --resume --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: online | seed: 2 | outdir: results
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+No checkpoint found; starting fresh
+[online] step    1000 | avg reward   -1486.0 | time      0s
+[online] step    2000 | avg reward   -1754.0 | time      6s
+[ckpt] online step 2000 -> results/Pendulum-v1_online_s2_ckpt.pt
+[online] step    3000 | avg reward   -1076.3 | time     12s
+[online] step    4000 | avg reward    -271.6 | time     18s
+[ckpt] online step 4000 -> results/Pendulum-v1_online_s2_ckpt.pt
+[online] step    5000 | avg reward    -205.3 | time     24s
+[online] step    6000 | avg reward    -203.6 | time     29s
+[ckpt] online step 6000 -> results/Pendulum-v1_online_s2_ckpt.pt
+[online] step    7000 | avg reward    -199.0 | time     35s
+[online] step    8000 | avg reward    -205.3 | time     41s
+[ckpt] online step 8000 -> results/Pendulum-v1_online_s2_ckpt.pt
+[online] step    9000 | avg reward    -199.4 | time     47s
+[online] step   10000 | avg reward    -185.8 | time     53s
+[ckpt] online step 10000 -> results/Pendulum-v1_online_s2_ckpt.pt
+[online] step   11000 | avg reward    -186.3 | time     59s
+[online] step   12000 | avg reward    -185.8 | time     65s
+[ckpt] online step 12000 -> results/Pendulum-v1_online_s2_ckpt.pt
+[online] step   13000 | avg reward    -184.5 | time     71s
+[online] step   14000 | avg reward    -184.1 | time     77s
+[ckpt] online step 14000 -> results/Pendulum-v1_online_s2_ckpt.pt
+[online] step   15000 | avg reward    -184.4 | time     83s
+[online] step   16000 | avg reward    -184.7 | time     89s
+[ckpt] online step 16000 -> results/Pendulum-v1_online_s2_ckpt.pt
+[online] step   17000 | avg reward    -184.9 | time     95s
+[online] step   18000 | avg reward    -185.1 | time    101s
+[ckpt] online step 18000 -> results/Pendulum-v1_online_s2_ckpt.pt
+[online] step   19000 | avg reward    -186.4 | time    107s
+[online] step   20000 | avg reward    -184.4 | time    113s
+[ckpt] online step 20000 -> results/Pendulum-v1_online_s2_ckpt.pt
+[ckpt] done step 0 -> results/Pendulum-v1_online_s2_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 5000
+Average Reward (last 3 evals): -185.3 | best: -184.1
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=106.1, online_env_s=3.7
+==================================================
+Saved outputs with prefix results/Pendulum-v1_online_s2_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode online --seed 3 --outdir results --resume --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: online | seed: 3 | outdir: results
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+No checkpoint found; starting fresh
+[online] step    1000 | avg reward   -1589.3 | time      0s
+[online] step    2000 | avg reward   -1765.3 | time      6s
+[ckpt] online step 2000 -> results/Pendulum-v1_online_s3_ckpt.pt
+[online] step    3000 | avg reward    -951.1 | time     12s
+[online] step    4000 | avg reward    -245.6 | time     18s
+[ckpt] online step 4000 -> results/Pendulum-v1_online_s3_ckpt.pt
+[online] step    5000 | avg reward    -204.2 | time     24s
+[online] step    6000 | avg reward    -199.7 | time     30s
+[ckpt] online step 6000 -> results/Pendulum-v1_online_s3_ckpt.pt
+[online] step    7000 | avg reward    -199.7 | time     36s
+[online] step    8000 | avg reward    -204.6 | time     42s
+[ckpt] online step 8000 -> results/Pendulum-v1_online_s3_ckpt.pt
+[online] step    9000 | avg reward    -199.7 | time     48s
+[online] step   10000 | avg reward    -201.1 | time     53s
+[ckpt] online step 10000 -> results/Pendulum-v1_online_s3_ckpt.pt
+[online] step   11000 | avg reward    -200.5 | time     60s
+[online] step   12000 | avg reward    -187.5 | time     66s
+[ckpt] online step 12000 -> results/Pendulum-v1_online_s3_ckpt.pt
+[online] step   13000 | avg reward    -177.8 | time     72s
+[online] step   14000 | avg reward    -177.9 | time     78s
+[ckpt] online step 14000 -> results/Pendulum-v1_online_s3_ckpt.pt
+[online] step   15000 | avg reward    -186.4 | time     83s
+[online] step   16000 | avg reward    -186.3 | time     89s
+[ckpt] online step 16000 -> results/Pendulum-v1_online_s3_ckpt.pt
+[online] step   17000 | avg reward    -178.2 | time     95s
+[online] step   18000 | avg reward    -186.4 | time    101s
+[ckpt] online step 18000 -> results/Pendulum-v1_online_s3_ckpt.pt
+[online] step   19000 | avg reward    -177.6 | time    107s
+[online] step   20000 | avg reward    -177.2 | time    113s
+[ckpt] online step 20000 -> results/Pendulum-v1_online_s3_ckpt.pt
+[ckpt] done step 0 -> results/Pendulum-v1_online_s3_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 4000
+Average Reward (last 3 evals): -180.4 | best: -177.2
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=105.9, online_env_s=3.7
+==================================================
+Saved outputs with prefix results/Pendulum-v1_online_s3_
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode online --seed 4 --outdir results --resume --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: online | seed: 4 | outdir: results
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+No checkpoint found; starting fresh
+[online] step    1000 | avg reward   -1382.9 | time      0s
+[online] step    2000 | avg reward   -1633.3 | time      6s
+[ckpt] online step 2000 -> results/Pendulum-v1_online_s4_ckpt.pt
+[online] step    3000 | avg reward   -1040.7 | time     12s
+[online] step    4000 | avg reward    -267.0 | time     18s
+[ckpt] online step 4000 -> results/Pendulum-v1_online_s4_ckpt.pt
+[online] step    5000 | avg reward    -203.1 | time     24s
+[online] step    6000 | avg reward    -340.0 | time     30s
+[ckpt] online step 6000 -> results/Pendulum-v1_online_s4_ckpt.pt
+[online] step    7000 | avg reward    -197.3 | time     36s
+[online] step    8000 | avg reward    -480.4 | time     42s
+[ckpt] online step 8000 -> results/Pendulum-v1_online_s4_ckpt.pt
+[online] step    9000 | avg reward    -849.4 | time     48s
+[online] step   10000 | avg reward    -200.9 | time     54s
+[ckpt] online step 10000 -> results/Pendulum-v1_online_s4_ckpt.pt
+[online] step   11000 | avg reward    -189.9 | time     60s
+[online] step   12000 | avg reward    -200.9 | time     66s
+[ckpt] online step 12000 -> results/Pendulum-v1_online_s4_ckpt.pt
+[online] step   13000 | avg reward    -186.8 | time     72s
+[online] step   14000 | avg reward    -185.8 | time     78s
+[ckpt] online step 14000 -> results/Pendulum-v1_online_s4_ckpt.pt
+[online] step   15000 | avg reward    -186.0 | time     84s
+[online] step   16000 | avg reward    -185.8 | time     90s
+[ckpt] online step 16000 -> results/Pendulum-v1_online_s4_ckpt.pt
+[online] step   17000 | avg reward    -185.9 | time     96s
+[online] step   18000 | avg reward    -186.3 | time    102s
+[ckpt] online step 18000 -> results/Pendulum-v1_online_s4_ckpt.pt
+[online] step   19000 | avg reward    -186.6 | time    109s
+[online] step   20000 | avg reward    -187.7 | time    114s
+[ckpt] online step 20000 -> results/Pendulum-v1_online_s4_ckpt.pt
+[ckpt] done step 0 -> results/Pendulum-v1_online_s4_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 5000
+Average Reward (last 3 evals): -186.9 | best: -185.8
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=107.4, online_env_s=3.7
+==================================================
+Saved outputs with prefix results/Pendulum-v1_online_s4_

@@ -87,7 +87,10 @@ class SACAgent:
             for p, pt in zip(self.critic.parameters(), self.critic_targ.parameters()):
                 pt.mul_(1 - self.tau).add_(self.tau * p)
 
-        return dict(critic_loss=critic_loss.detach(), actor_loss=actor_loss.detach(), alpha=alpha)
+        # per-sample |TD error| (mean of the twin critics, pre-update): free by-product used by the TD mixer
+        td_abs = (0.5 * ((q1 - y).abs() + (q2 - y).abs())).detach()
+        return dict(critic_loss=critic_loss.detach(), actor_loss=actor_loss.detach(), alpha=alpha,
+                    td_abs=td_abs)
 
     def save(self, path):
         """Weights only (actor, critic, log_alpha)."""

@@ -1,0 +1,34 @@
+{
+  "env": "BipedalWalker-v3",
+  "R_random": -98.96549942016601,
+  "R_random_std": 14.327144953465766,
+  "random_episodes": 100,
+  "eval_seed_base": 100000,
+  "R_ref_last100": 281.16993442535403,
+  "R_ref_last20": 287.47693252563477,
+  "collector_episodes": 332,
+  "collector_report": {
+    "episodes": 332,
+    "min": -212.21876525878906,
+    "p10": -116.7143569946289,
+    "median": 136.13265228271484,
+    "p90": 302.9624755859375,
+    "max": 305.61993408203125,
+    "last100_mean": 281.16993442535403,
+    "frac_positive": 0.5481927710843374
+  },
+  "collect_metrics": "collect_BipedalWalker-v3_metrics.json",
+  "run_info": {
+    "host": "nnefus-MacBook-Pro.local",
+    "platform": "macOS-15.7.9-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.7",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "gymnasium": "1.4.0",
+    "device": "cpu",
+    "threads": 8,
+    "cpu_count": 10,
+    "cpu": "Apple M1 Pro"
+  }
+}

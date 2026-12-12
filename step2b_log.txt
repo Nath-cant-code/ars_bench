@@ -1,0 +1,130 @@
+root: /Users/nath/Projects/ars_bench | python: /Users/nath/Projects/ars_bench/.venv/bin/python
+== code check ==
+  step-1 code present and identical in both folders (4 files)
+  norm_refs.py: identical in both folders
+== online baseline: Pendulum-v1, seeds [0, 1, 2, 3, 4], serial, CPU 4 threads ==
+  seed 0:
+    No checkpoint found; starting fresh
+    [online] step    1000 | avg reward   -1493.5 | time      0s
+    [online] step    2000 | avg reward   -1728.6 | time      6s
+    [online] step    3000 | avg reward   -1005.2 | time     12s
+    [online] step    4000 | avg reward    -246.0 | time     18s
+    [online] step    5000 | avg reward    -201.8 | time     24s
+    [online] step    6000 | avg reward    -247.2 | time     30s
+    [online] step    7000 | avg reward    -286.9 | time     37s
+    [online] step    8000 | avg reward    -202.5 | time     43s
+    [online] step    9000 | avg reward    -188.5 | time     50s
+    [online] step   10000 | avg reward    -188.1 | time     57s
+    [online] step   11000 | avg reward    -186.8 | time     63s
+    [online] step   12000 | avg reward    -186.5 | time     69s
+    [online] step   13000 | avg reward    -186.7 | time     75s
+    [online] step   14000 | avg reward    -187.1 | time     81s
+    [online] step   15000 | avg reward    -185.4 | time     87s
+    [online] step   16000 | avg reward    -185.8 | time     93s
+    [online] step   17000 | avg reward    -185.2 | time     99s
+    [online] step   18000 | avg reward    -175.6 | time    105s
+    [online] step   19000 | avg reward    -184.5 | time    111s
+    [online] step   20000 | avg reward    -179.5 | time    117s
+    Average Reward (last 3 evals): -179.9 | best: -175.6
+  seed 1:
+    No checkpoint found; starting fresh
+    [online] step    1000 | avg reward   -1532.6 | time      0s
+    [online] step    2000 | avg reward   -1746.9 | time      6s
+    [online] step    3000 | avg reward   -1128.9 | time     12s
+    [online] step    4000 | avg reward    -274.1 | time     18s
+    [online] step    5000 | avg reward    -207.0 | time     24s
+    [online] step    6000 | avg reward    -208.2 | time     30s
+    [online] step    7000 | avg reward    -319.7 | time     36s
+    [online] step    8000 | avg reward    -200.2 | time     42s
+    [online] step    9000 | avg reward    -200.8 | time     48s
+    [online] step   10000 | avg reward    -187.7 | time     54s
+    [online] step   11000 | avg reward    -186.9 | time     60s
+    [online] step   12000 | avg reward    -187.6 | time     66s
+    [online] step   13000 | avg reward    -188.5 | time     72s
+    [online] step   14000 | avg reward    -186.2 | time     78s
+    [online] step   15000 | avg reward    -186.2 | time     85s
+    [online] step   16000 | avg reward    -185.9 | time     91s
+    [online] step   17000 | avg reward    -186.2 | time     97s
+    [online] step   18000 | avg reward    -185.3 | time    102s
+    [online] step   19000 | avg reward    -186.7 | time    108s
+    [online] step   20000 | avg reward    -186.8 | time    114s
+    Average Reward (last 3 evals): -186.2 | best: -185.3
+  seed 2:
+    No checkpoint found; starting fresh
+    [online] step    1000 | avg reward   -1486.0 | time      0s
+    [online] step    2000 | avg reward   -1754.0 | time      6s
+    [online] step    3000 | avg reward   -1076.3 | time     12s
+    [online] step    4000 | avg reward    -271.6 | time     18s
+    [online] step    5000 | avg reward    -205.3 | time     24s
+    [online] step    6000 | avg reward    -203.6 | time     29s
+    [online] step    7000 | avg reward    -199.0 | time     35s
+    [online] step    8000 | avg reward    -205.3 | time     41s
+    [online] step    9000 | avg reward    -199.4 | time     47s
+    [online] step   10000 | avg reward    -185.8 | time     53s
+    [online] step   11000 | avg reward    -186.3 | time     59s
+    [online] step   12000 | avg reward    -185.8 | time     65s
+    [online] step   13000 | avg reward    -184.5 | time     71s
+    [online] step   14000 | avg reward    -184.1 | time     77s
+    [online] step   15000 | avg reward    -184.4 | time     83s
+    [online] step   16000 | avg reward    -184.7 | time     89s
+    [online] step   17000 | avg reward    -184.9 | time     95s
+    [online] step   18000 | avg reward    -185.1 | time    101s
+    [online] step   19000 | avg reward    -186.4 | time    107s
+    [online] step   20000 | avg reward    -184.4 | time    113s
+    Average Reward (last 3 evals): -185.3 | best: -184.1
+  seed 3:
+    No checkpoint found; starting fresh
+    [online] step    1000 | avg reward   -1589.3 | time      0s
+    [online] step    2000 | avg reward   -1765.3 | time      6s
+    [online] step    3000 | avg reward    -951.1 | time     12s
+    [online] step    4000 | avg reward    -245.6 | time     18s
+    [online] step    5000 | avg reward    -204.2 | time     24s
+    [online] step    6000 | avg reward    -199.7 | time     30s
+    [online] step    7000 | avg reward    -199.7 | time     36s
+    [online] step    8000 | avg reward    -204.6 | time     42s
+    [online] step    9000 | avg reward    -199.7 | time     48s
+    [online] step   10000 | avg reward    -201.1 | time     53s
+    [online] step   11000 | avg reward    -200.5 | time     60s
+    [online] step   12000 | avg reward    -187.5 | time     66s
+    [online] step   13000 | avg reward    -177.8 | time     72s
+    [online] step   14000 | avg reward    -177.9 | time     78s
+    [online] step   15000 | avg reward    -186.4 | time     83s
+    [online] step   16000 | avg reward    -186.3 | time     89s
+    [online] step   17000 | avg reward    -178.2 | time     95s
+    [online] step   18000 | avg reward    -186.4 | time    101s
+    [online] step   19000 | avg reward    -177.6 | time    107s
+    [online] step   20000 | avg reward    -177.2 | time    113s
+    Average Reward (last 3 evals): -180.4 | best: -177.2
+  seed 4:
+    No checkpoint found; starting fresh
+    [online] step    1000 | avg reward   -1382.9 | time      0s
+    [online] step    2000 | avg reward   -1633.3 | time      6s
+    [online] step    3000 | avg reward   -1040.7 | time     12s
+    [online] step    4000 | avg reward    -267.0 | time     18s
+    [online] step    5000 | avg reward    -203.1 | time     24s
+    [online] step    6000 | avg reward    -340.0 | time     30s
+    [online] step    7000 | avg reward    -197.3 | time     36s
+    [online] step    8000 | avg reward    -480.4 | time     42s
+    [online] step    9000 | avg reward    -849.4 | time     48s
+    [online] step   10000 | avg reward    -200.9 | time     54s
+    [online] step   11000 | avg reward    -189.9 | time     60s
+    [online] step   12000 | avg reward    -200.9 | time     66s
+    [online] step   13000 | avg reward    -186.8 | time     72s
+    [online] step   14000 | avg reward    -185.8 | time     78s
+    [online] step   15000 | avg reward    -186.0 | time     84s
+    [online] step   16000 | avg reward    -185.8 | time     90s
+    [online] step   17000 | avg reward    -185.9 | time     96s
+    [online] step   18000 | avg reward    -186.3 | time    102s
+    [online] step   19000 | avg reward    -186.6 | time    109s
+    [online] step   20000 | avg reward    -187.7 | time    114s
+    Average Reward (last 3 evals): -186.9 | best: -185.8
+== PASTE BACK ==
+dataset: episodes=100 last100=-412.6 median=-230.3 max=-0.6 frac_ge_target=0.64 | 207 upd/s | host nnefus-MacBook-Pro.local
+refs Pendulum-v1: R_random=-1253.6 R_ref_last100=-412.6 R_ref_last20=-166.9
+refs BipedalWalker-v3: R_random=-99.0 R_ref_last100=281.2 R_ref_last20=287.5
+online s0: complete=True final=-179.9 best=-175.6 first_target=4000 sustained=6000 online_total_s=113 upd/s=173
+online s1: complete=True final=-186.2 best=-185.3 first_target=5000 sustained=6000 online_total_s=111 upd/s=177
+online s2: complete=True final=-185.3 best=-184.1 first_target=5000 sustained=6000 online_total_s=110 upd/s=179
+online s3: complete=True final=-180.4 best=-177.2 first_target=4000 sustained=6000 online_total_s=110 upd/s=179
+online s4: complete=True final=-186.9 best=-185.8 first_target=5000 sustained=12000 online_total_s=111 upd/s=177
+STEP 2 OK (online)

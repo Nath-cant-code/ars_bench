@@ -4,9 +4,11 @@
   pretrain : CQL-SAC on the offline dataset for --pretrain_steps; saves the FULL training state
              (weights, target critic, optimisers) to <outdir>/<env>_pretrain_s<seed>.pt, shared by
              every hybrid run of that seed (load it with --pretrained).
-  hybrid   : offline pretrain (or --pretrained <file>), then online fine-tuning with a static
-             50/50 offline/online batch mix.
-Outputs: <outdir>/<env>_<mode>_s<seed>_{ckpt.pt, metrics.json, curve.png, sac.pt}.
+  hybrid   : offline pretrain (or --pretrained <file>), then online fine-tuning; the offline/online
+             batch mix is set by --mix {static (50/50), td, td_inv, td_nosmooth, road}
+             (see mixers.py).
+Outputs: <outdir>/<env>_<mode>_s<seed>_{ckpt.pt, metrics.json, curve.png, sac.pt}; hybrid runs use
+<env>_hybrid_<mix>_s<seed>_*.
 Checkpoints every --ckpt_every steps (env steps online, gradient steps offline/pretrain);
 --resume continues after a disconnect. A fresh run refuses to replace existing outputs unless
 --overwrite is given.
@@ -25,11 +27,15 @@ from utils import (configure, sync, run_info, set_seed, rng_state, set_rng_state
                    steps_to_sustained, get_preset, atomic_save, atomic_json, atomic_buffer_save,
                    restore_buffer, EVAL_SEED_BASE)
 from buffer import ReplayBuffer
+from mixers import make_mixer
 from sac_agent import SACAgent
 
 
-# ---- TASK 3 HOOK: static 50/50 mix. The adaptive mixers (TD heuristic, ROAD) replace the
-# ---- fixed n_off / n_on split in run_online_phase.
+def update_after_steps(args, hybrid):
+    return (max(args.hybrid_update_after, args.batch_size - args.batch_size // 2) if hybrid
+            else max(args.update_after, args.batch_size))
+
+
 def cat_batches(b1, b2):
     return tuple(torch.cat([x, y], dim=0) for x, y in zip(b1, b2))
 
@@ -57,7 +63,7 @@ def run_offline_phase(agent, offline_buf, args, lim, hist, t0, steps, tag, dev, 
 
 
 def run_online_phase(agent, args, lim, hist, t0, dev, timing, offline_buf=None, start=0,
-                     online_buf=None, on_ckpt=None, act_rng=None):
+                     online_buf=None, on_ckpt=None, act_rng=None, mixer=None):
     env = make_env(args.env, args.seed, render_mode=None)
     if act_rng is not None:  # resume: continue the random-warm-up action stream
         env.action_space.np_random.bit_generator.state = act_rng
@@ -65,10 +71,7 @@ def run_online_phase(agent, args, lim, hist, t0, dev, timing, offline_buf=None, 
     if online_buf is None:
         online_buf = ReplayBuffer(obs_dim, act_dim, max(args.replay_size, args.online_steps), dev)
     hybrid = offline_buf is not None
-    n_off = args.batch_size // 2            # static 50/50  <-- TASK 3: adaptive mixers
-    n_on = args.batch_size - n_off
-    update_after = (max(args.hybrid_update_after, n_on) if hybrid
-                    else max(args.update_after, args.batch_size))
+    update_after = update_after_steps(args, hybrid)
     tag = "hybrid-online" if hybrid else "online"
 
     o, _ = env.reset(seed=args.seed + start)
@@ -89,10 +92,17 @@ def run_online_phase(agent, args, lim, hist, t0, dev, timing, offline_buf=None, 
         if t >= update_after:
             sync(dev); tu = time.perf_counter()
             if hybrid:
-                batch = cat_batches(offline_buf.sample(n_off), online_buf.sample(n_on))
+                n_off = mixer.n_off(t)
+                tm = time.perf_counter() - tu
+                batch = cat_batches(offline_buf.sample(n_off),
+                                    online_buf.sample(args.batch_size - n_off))
+                out = agent.update(batch, cql_alpha=args.finetune_cql_alpha)
+                sync(dev); tm2 = time.perf_counter()
+                mixer.observe(t, out, n_off, agent, offline_buf, online_buf)
+                sync(dev)
+                timing["mixer_s"] = timing.get("mixer_s", 0.0) + tm + time.perf_counter() - tm2
             else:
-                batch = online_buf.sample(args.batch_size)
-            agent.update(batch, cql_alpha=args.finetune_cql_alpha)
+                agent.update(online_buf.sample(args.batch_size), cql_alpha=args.finetune_cql_alpha)
             sync(dev); timing["online_update_s"] += time.perf_counter() - tu
             timing["online_updates"] += 1
 
@@ -142,6 +152,17 @@ def main():
                    help="hybrid only: a pretrain-mode file (full state) or an older *_sac.pt "
                         "(weights only); skips pretraining")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--mix", default="static",
+                   choices=["static", "td", "td_inv", "td_nosmooth", "road"],
+                   help="hybrid only: offline/online batch-mix controller (mixers.py)")
+    p.add_argument("--mix_min", type=float, default=0.1, help="td*: minimum offline ratio")
+    p.add_argument("--mix_max", type=float, default=0.5, help="td*: maximum offline ratio")
+    p.add_argument("--td_beta", type=float, default=0.99, help="td/td_inv: moving-average factor")
+    p.add_argument("--road_period", type=int, default=200, help="road: env steps per bandit period")
+    p.add_argument("--road_c", type=float, default=2.0)
+    p.add_argument("--road_kappa", type=float, default=1.0)
+    p.add_argument("--road_tau", type=int, default=1000, help="road: sliding window (periods)")
+    p.add_argument("--road_rq_batch", type=int, default=256, help="road: R_q batch per buffer")
     p.add_argument("--outdir", default=".", help="all outputs are written here")
     p.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda", "mps"])
     p.add_argument("--threads", type=int, default=4, help="torch CPU threads (logged)")
@@ -151,7 +172,8 @@ def main():
     target, solved = args.target_return, args.solved_return
     dataset = args.dataset or f"./offline_dataset_{args.env}.pkl"
     os.makedirs(args.outdir, exist_ok=True)
-    stem = os.path.join(args.outdir, f"{args.env}_{args.mode}_s{args.seed}")
+    run_tag = f"hybrid_{args.mix}" if args.mode == "hybrid" else args.mode
+    stem = os.path.join(args.outdir, f"{args.env}_{run_tag}_s{args.seed}")
     ckpt_path, buf_ckpt = f"{stem}_ckpt.pt", f"{stem}_ckpt_online_buf.pkl"
     metrics_path = f"{stem}_metrics.json"
     existing = [f for f in (ckpt_path, metrics_path) if os.path.exists(f)]
@@ -163,7 +185,8 @@ def main():
     set_seed(args.seed)
     info = run_info(dev)
     print(f"Device: {dev} | threads: {info['threads']} | host: {info['host']} | env: {args.env} "
-          f"| mode: {args.mode} | seed: {args.seed} | outdir: {args.outdir}")
+          f"| mode: {args.mode}{'/' + args.mix if args.mode == 'hybrid' else ''} | seed: {args.seed} "
+          f"| outdir: {args.outdir}")
 
     probe = make_env(args.env, args.seed, render_mode=None)
     obs_dim, act_dim, lim = env_dims(probe)
@@ -178,7 +201,8 @@ def main():
     timing = dict(pretrain_update_s=0.0, pretrain_updates=0, offline_update_s=0.0,
                   offline_updates=0, online_update_s=0.0, online_updates=0,
                   online_env_s=0.0, online_env_steps=0)
-    sessions, pretrained_from, saved_act_rng, elapsed = [info], None, None, 0.0
+    sessions, pretrained_from, saved_act_rng, saved_mixer, elapsed = [info], None, None, None, 0.0
+    mixer = (make_mixer(args, update_after_steps(args, True)) if args.mode == "hybrid" else None)
     if args.resume and os.path.exists(ckpt_path):
         ck = torch.load(ckpt_path, map_location=dev, weights_only=False)
         if ck["state"]["phase"] == "done":
@@ -190,6 +214,8 @@ def main():
         sessions = ck.get("sessions", []) + [info]
         pretrained_from = ck.get("pretrained_from")
         saved_act_rng = ck.get("act_rng")
+        if mixer is not None and ck.get("mixer") is not None:
+            mixer.load(ck["mixer"])
         set_rng_state(ck.get("rng"))
         print(f"Resumed {ckpt_path}: phase={state['phase']} step={state['step']}")
         if len({s["host"] for s in sessions}) > 1:
@@ -219,6 +245,7 @@ def main():
                          eval_seeds=list(range(args.eval_seed_base,
                                                args.eval_seed_base + args.eval_episodes)),
                          timing=tim, sessions=sessions, pretrained_from=pretrained_from,
+                         mixer=(mixer.report() if mixer is not None else None),
                          progress=dict(phase=phase, step=step, complete=complete),
                          args=vars(args)), metrics_path)
         return conv, solved_step, final_avg, best
@@ -230,7 +257,8 @@ def main():
                          elapsed=time.time() - t0, timing=timing, rng=rng_state(),
                          act_rng=(env.action_space.np_random.bit_generator.state
                                   if env is not None else None),
-                         sessions=sessions, pretrained_from=pretrained_from), ckpt_path)
+                         sessions=sessions, pretrained_from=pretrained_from,
+                         mixer=(mixer.state() if mixer is not None else None)), ckpt_path)
         write_progress(phase, step)
         print(f"[ckpt] {phase} step {step} -> {ckpt_path}", flush=True)
         if args.stop_at is not None and step == args.stop_at and phase != "done":
@@ -291,7 +319,7 @@ def main():
                          offline_buf=offline_buf if args.mode == "hybrid" else None,
                          start=state["step"], online_buf=online_buf,
                          on_ckpt=lambda t, b, e: checkpoint("online", t, b, e),
-                         act_rng=saved_act_rng)
+                         act_rng=saved_act_rng, mixer=mixer)
         state = {"phase": "done", "step": 0}
 
     checkpoint("done", 0)
@@ -305,6 +333,8 @@ def main():
     if final_avg is not None:
         print(f"Average Reward (last 3 evals): {final_avg:.1f} | best: {best:.1f}")
     print(f"Timing (s): " + ", ".join(f"{k}={v:.1f}" for k, v in timing.items() if k.endswith("_s")))
+    if mixer is not None and "mean_ratio" in mixer.report():
+        print(f"Mean offline ratio: {mixer.report()['mean_ratio']:.3f}")
     print("=" * 50)
 
     if args.mode != "pretrain":

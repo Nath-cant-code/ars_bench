@@ -1,0 +1,115 @@
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python data_collector.py --env Pendulum-v1 --seed 0 --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | obs_dim=3 act_dim=1 act_limit=2.0
+[collect] step 200 | episode return -1071.9 | avg(last10) -1071.9
+[collect] step 400 | episode return -1508.2 | avg(last10) -1290.0
+[collect] step 600 | episode return -1264.8 | avg(last10) -1281.6
+[collect] step 800 | episode return -975.7 | avg(last10) -1205.2
+[collect] step 1000 | episode return -972.1 | avg(last10) -1158.5
+[collect] step 1200 | episode return -1525.5 | avg(last10) -1219.7
+[collect] step 1400 | episode return -1512.6 | avg(last10) -1261.6
+[collect] step 1600 | episode return -854.8 | avg(last10) -1210.7
+[collect] step 1800 | episode return -1407.3 | avg(last10) -1232.6
+[collect] step 2000 | episode return -963.1 | avg(last10) -1205.6
+[ckpt] step 2000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+[collect] step 2200 | episode return -1608.9 | avg(last10) -1259.3
+[collect] step 2400 | episode return -1360.4 | avg(last10) -1244.5
+[collect] step 2600 | episode return -1350.9 | avg(last10) -1253.1
+[collect] step 2800 | episode return -1833.9 | avg(last10) -1339.0
+[collect] step 3000 | episode return -1621.0 | avg(last10) -1403.8
+[collect] step 3200 | episode return -1496.0 | avg(last10) -1400.9
+[collect] step 3400 | episode return -1489.8 | avg(last10) -1398.6
+[collect] step 3600 | episode return -1153.4 | avg(last10) -1428.5
+[collect] step 3800 | episode return -861.5 | avg(last10) -1373.9
+[collect] step 4000 | episode return -1178.2 | avg(last10) -1395.4
+[ckpt] step 4000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+[collect] step 4200 | episode return -887.1 | avg(last10) -1323.2
+[collect] step 4400 | episode return -767.0 | avg(last10) -1263.9
+[collect] step 4600 | episode return -652.2 | avg(last10) -1194.0
+[collect] step 4800 | episode return -512.8 | avg(last10) -1061.9
+[collect] step 5000 | episode return -419.3 | avg(last10) -941.7
+[collect] step 5200 | episode return -130.3 | avg(last10) -805.2
+[collect] step 5400 | episode return -268.5 | avg(last10) -683.0
+[collect] step 5600 | episode return -123.0 | avg(last10) -580.0
+[collect] step 5800 | episode return -1.4 | avg(last10) -494.0
+[collect] step 6000 | episode return -117.3 | avg(last10) -387.9
+[ckpt] step 6000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+[collect] step 6200 | episode return -126.5 | avg(last10) -311.8
+[collect] step 6400 | episode return -243.1 | avg(last10) -259.4
+[collect] step 6600 | episode return -124.7 | avg(last10) -206.7
+[collect] step 6800 | episode return -124.5 | avg(last10) -167.9
+[collect] step 7000 | episode return -255.2 | avg(last10) -151.4
+[collect] step 7200 | episode return -122.5 | avg(last10) -150.7
+[collect] step 7400 | episode return -1.7 | avg(last10) -124.0
+[collect] step 7600 | episode return -0.6 | avg(last10) -111.7
+[collect] step 7800 | episode return -123.5 | avg(last10) -123.9
+[collect] step 8000 | episode return -243.0 | avg(last10) -136.5
+[ckpt] step 8000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+[collect] step 8200 | episode return -119.5 | avg(last10) -135.8
+[collect] step 8400 | episode return -1.5 | avg(last10) -111.7
+[collect] step 8600 | episode return -131.1 | avg(last10) -112.3
+[collect] step 8800 | episode return -118.7 | avg(last10) -111.7
+[collect] step 9000 | episode return -244.1 | avg(last10) -110.6
+[collect] step 9200 | episode return -223.0 | avg(last10) -120.7
+[collect] step 9400 | episode return -341.7 | avg(last10) -154.7
+[collect] step 9600 | episode return -223.4 | avg(last10) -177.0
+[collect] step 9800 | episode return -256.0 | avg(last10) -190.2
+[collect] step 10000 | episode return -227.9 | avg(last10) -188.7
+[ckpt] step 10000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+[collect] step 10200 | episode return -1.0 | avg(last10) -176.8
+[collect] step 10400 | episode return -114.4 | avg(last10) -188.1
+[collect] step 10600 | episode return -119.0 | avg(last10) -186.9
+[collect] step 10800 | episode return -1.7 | avg(last10) -175.2
+[collect] step 11000 | episode return -320.8 | avg(last10) -182.9
+[collect] step 11200 | episode return -128.9 | avg(last10) -173.5
+[collect] step 11400 | episode return -121.3 | avg(last10) -151.4
+[collect] step 11600 | episode return -117.3 | avg(last10) -140.8
+[collect] step 11800 | episode return -277.2 | avg(last10) -142.9
+[collect] step 12000 | episode return -127.0 | avg(last10) -132.9
+[ckpt] step 12000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+[collect] step 12200 | episode return -123.9 | avg(last10) -145.1
+[collect] step 12400 | episode return -236.9 | avg(last10) -157.4
+[collect] step 12600 | episode return -116.9 | avg(last10) -157.2
+[collect] step 12800 | episode return -239.5 | avg(last10) -181.0
+[collect] step 13000 | episode return -232.9 | avg(last10) -172.2
+[collect] step 13200 | episode return -125.9 | avg(last10) -171.9
+[collect] step 13400 | episode return -117.1 | avg(last10) -171.5
+[collect] step 13600 | episode return -119.5 | avg(last10) -171.7
+[collect] step 13800 | episode return -116.2 | avg(last10) -155.6
+[collect] step 14000 | episode return -243.3 | avg(last10) -167.2
+[ckpt] step 14000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+[collect] step 14200 | episode return -2.4 | avg(last10) -155.1
+[collect] step 14400 | episode return -249.7 | avg(last10) -156.3
+[collect] step 14600 | episode return -4.0 | avg(last10) -145.0
+[collect] step 14800 | episode return -305.9 | avg(last10) -151.7
+[collect] step 15000 | episode return -3.4 | avg(last10) -128.7
+[collect] step 15200 | episode return -348.1 | avg(last10) -151.0
+[collect] step 15400 | episode return -239.1 | avg(last10) -163.2
+[collect] step 15600 | episode return -119.7 | avg(last10) -163.2
+[collect] step 15800 | episode return -272.3 | avg(last10) -178.8
+[collect] step 16000 | episode return -240.1 | avg(last10) -178.5
+[ckpt] step 16000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+[collect] step 16200 | episode return -126.5 | avg(last10) -190.9
+[collect] step 16400 | episode return -0.9 | avg(last10) -166.0
+[collect] step 16600 | episode return -118.0 | avg(last10) -177.4
+[collect] step 16800 | episode return -120.5 | avg(last10) -158.9
+[collect] step 17000 | episode return -232.0 | avg(last10) -181.7
+[collect] step 17200 | episode return -127.2 | avg(last10) -159.6
+[collect] step 17400 | episode return -122.3 | avg(last10) -148.0
+[collect] step 17600 | episode return -228.3 | avg(last10) -158.8
+[collect] step 17800 | episode return -121.6 | avg(last10) -143.8
+[collect] step 18000 | episode return -228.6 | avg(last10) -142.6
+[ckpt] step 18000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+[collect] step 18200 | episode return -234.5 | avg(last10) -153.4
+[collect] step 18400 | episode return -239.9 | avg(last10) -177.3
+[collect] step 18600 | episode return -121.2 | avg(last10) -177.6
+[collect] step 18800 | episode return -131.2 | avg(last10) -178.7
+[collect] step 19000 | episode return -129.2 | avg(last10) -168.4
+[collect] step 19200 | episode return -117.4 | avg(last10) -167.4
+[collect] step 19400 | episode return -1.1 | avg(last10) -155.3
+[collect] step 19600 | episode return -361.4 | avg(last10) -168.6
+[collect] step 19800 | episode return -336.6 | avg(last10) -190.1
+[collect] step 20000 | episode return -239.0 | avg(last10) -191.2
+[ckpt] step 20000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+[dataset] episodes=100 | min=-1833.90 | p10=-1351.86 | median=-230.29 | p90=-3.96 | max=-0.62 | last100_mean=-412.64 | frac_positive=0.00 | frac_ge_target=0.64
+Saved 20000 transitions to ./offline_dataset_Pendulum-v1.pkl

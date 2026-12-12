@@ -1,0 +1,27 @@
+root: /Users/nath/Projects/ars_bench | python: /Users/nath/Projects/ars_bench/.venv/bin/python
+== code check ==
+  step-1 code present and identical in both folders (4 files)
+  norm_refs.py: identical in both folders
+== dataset: Pendulum-v1, 20k steps, seed 0 ==
+    Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | obs_dim=3 act_dim=1 act_limit=2.0
+    [ckpt] step 2000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+    [ckpt] step 4000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+    [ckpt] step 6000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+    [ckpt] step 8000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+    [ckpt] step 10000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+    [ckpt] step 12000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+    [ckpt] step 14000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+    [ckpt] step 16000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+    [ckpt] step 18000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+    [ckpt] step 20000 -> ./collect_Pendulum-v1_s0_ckpt.pt
+    [dataset] episodes=100 | min=-1833.90 | p10=-1351.86 | median=-230.29 | p90=-3.96 | max=-0.62 | last100_mean=-412.64 | frac_positive=0.00 | frac_ge_target=0.64
+    Saved 20000 transitions to ./offline_dataset_Pendulum-v1.pkl
+  dataset: 20000 transitions (93s)
+== normalisation references ==
+    [refs] Pendulum-v1: R_random=-1253.6 (+-301.0, n=100) | R_ref last100=-412.6 last20=-166.9 | collector episodes=100 -> ./norm_refs_Pendulum-v1.json
+    [refs] BipedalWalker-v3: R_random=-99.0 (+-14.3, n=100) | R_ref last100=281.2 last20=287.5 | collector episodes=332 -> ./norm_refs_BipedalWalker-v3.json
+== PASTE BACK ==
+dataset: episodes=100 last100=-412.6 median=-230.3 max=-0.6 frac_ge_target=0.64 | 207 upd/s | host nnefus-MacBook-Pro.local
+refs Pendulum-v1: R_random=-1253.6 R_ref_last100=-412.6 R_ref_last20=-166.9
+refs BipedalWalker-v3: R_random=-99.0 R_ref_last100=281.2 R_ref_last20=287.5
+STEP 2 OK (dataset refs)

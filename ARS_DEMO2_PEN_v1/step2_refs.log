@@ -1,0 +1,3 @@
+
+$ /Users/nath/Projects/ars_bench/.venv/bin/python norm_refs.py --env Pendulum-v1
+[refs] Pendulum-v1: R_random=-1253.6 (+-301.0, n=100) | R_ref last100=-412.6 last20=-166.9 | collector episodes=100 -> ./norm_refs_Pendulum-v1.json

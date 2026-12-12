@@ -1,0 +1,90 @@
+{
+  "history": {
+    "x": [
+      0
+    ],
+    "ret": [
+      -188.56767563550912
+    ]
+  },
+  "convergence_step": 0,
+  "sustained_convergence_step": null,
+  "solved_step": null,
+  "final_avg_reward": -188.56767563550912,
+  "best_reward": -188.56767563550912,
+  "target": -250.0,
+  "solved_return": null,
+  "eval_seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+  ],
+  "timing": {
+    "pretrain_update_s": 441.6386560130038,
+    "pretrain_updates": 30000,
+    "offline_update_s": 0.0,
+    "offline_updates": 0,
+    "online_update_s": 0.0,
+    "online_updates": 0,
+    "online_env_s": 0.0,
+    "online_env_steps": 0,
+    "online_total_s": 0.0
+  },
+  "sessions": [
+    {
+      "host": "colab",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.18",
+      "torch": "2.14.1+cu130",
+      "numpy": "2.4.6",
+      "gymnasium": "1.4.0",
+      "device": "cuda",
+      "threads": 4,
+      "cpu_count": 2,
+      "gpu": "Tesla T4"
+    }
+  ],
+  "pretrained_from": null,
+  "progress": {
+    "phase": "done",
+    "step": 0,
+    "complete": true
+  },
+  "args": {
+    "env": "Pendulum-v1",
+    "mode": "pretrain",
+    "dataset": null,
+    "online_steps": 20000,
+    "offline_steps": 30000,
+    "pretrain_steps": 30000,
+    "start_steps": 2000,
+    "update_after": 1000,
+    "hybrid_update_after": 1000,
+    "batch_size": 256,
+    "replay_size": 100000,
+    "cql_alpha": 1.0,
+    "finetune_cql_alpha": 0.0,
+    "eval_every": 1000,
+    "eval_episodes": 10,
+    "eval_seed_base": 100000,
+    "target_return": -250.0,
+    "solved_return": null,
+    "ckpt_every": 2000,
+    "resume": true,
+    "overwrite": false,
+    "pretrained": null,
+    "seed": 3,
+    "outdir": "/content/drive/MyDrive/CSAI_Y3_ARS/ARS_COLAB_OUT_PEN",
+    "device": "cuda",
+    "threads": 4,
+    "stop_at": null
+  }
+}

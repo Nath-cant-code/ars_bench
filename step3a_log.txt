@@ -1,0 +1,40 @@
+root: /Users/nath/Projects/ars_bench | python: /Users/nath/Projects/ars_bench/.venv/bin/python
+== 1. code check / apply ==
+  ARS_DEMO2_PEN_v1/sac_agent.py: written
+  ARS_DEMO2_BPW_v1/sac_agent.py: written
+  ARS_DEMO2_PEN_v1/train.py: written
+  ARS_DEMO2_BPW_v1/train.py: written
+  ARS_DEMO2_PEN_v1/mixers.py: written
+  ARS_DEMO2_BPW_v1/mixers.py: written
+  both folders byte-identical; all .py compile
+== 2. tests (unit + short Pendulum runs, CPU, temp dir) ==
+  [PASS] mixer unit tests                     exit 0 (1s)
+  [PASS] mixer unit tests 
+  [PASS] collect (tiny)                       exit 0 (5s)
+  [PASS] pretrain (tiny)                      exit 0 (4s)
+  [PASS] hybrid --mix static                  exit 0 (4s)
+  [PASS]   static: metrics (updates 745)
+  [PASS] hybrid --mix td                      exit 0 (5s)
+  [PASS]   td: metrics (updates 745)
+  [PASS]   td: mixer time logged (mixer_s 0.02 of 2.14)
+  [PASS]   td: ratio in [0.1, 0.5] (mean 0.285)
+  [PASS] hybrid --mix td_inv                  exit 0 (5s)
+  [PASS]   td_inv: metrics (updates 745)
+  [PASS]   td_inv: mixer time logged (mixer_s 0.02 of 2.29)
+  [PASS]   td_inv: ratio in [0.1, 0.5] (mean 0.315)
+  [PASS] hybrid --mix td_nosmooth             exit 0 (5s)
+  [PASS]   td_nosmooth: metrics (updates 745)
+  [PASS]   td_nosmooth: mixer time logged (mixer_s 0.02 of 2.08)
+  [PASS]   td_nosmooth: ratio in [0.1, 0.5] (mean 0.289)
+  [PASS] hybrid --mix road                    exit 0 (5s)
+  [PASS]   road: metrics (updates 745)
+  [PASS]   road: mixer time logged (mixer_s 0.02 of 2.10)
+  [PASS] road: disconnect at 500              exit 3 (3s)
+  [PASS] road: --resume                       exit 0 (4s)
+  [PASS] road: log contiguous across resume [1, 2, 3, 4, 5, 6, 7]
+  [PASS] td: disconnect at 500                exit 3 (3s)
+  [PASS] td: --resume                         exit 0 (3s)
+  [PASS] td: state survives resume 
+  [PASS] online mode still works              exit 0 (3s)
+  all tests passed in 49s
+STEP 3 OK (apply smoke)
