@@ -1,0 +1,370 @@
+
+== Pendulum-v1 seed 0 ratio 0.22
+/Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode hybrid --online_steps 20000 --offline_steps 30000 --pretrain_steps 30000 --start_steps 2000 --update_after 1000 --hybrid_update_after 1000 --batch_size 256 --replay_size 100000 --cql_alpha 1.0 --finetune_cql_alpha 0.0 --eval_every 1000 --eval_episodes 10 --eval_seed_base 100000 --target_return -250.0 --ckpt_every 2000 --pretrained pretrained/Pendulum-v1_pretrain_s0.pt --seed 0 --mix td --mix_min 0.22 --mix_max 0.22 --td_beta 0.99 --road_period 200 --road_c 2.0 --road_kappa 1.0 --road_tau 1000 --road_rq_batch 256 --outdir /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0 --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: hybrid/td | seed: 0 | outdir: /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+Loaded 20000 offline transitions from ./offline_dataset_Pendulum-v1.pkl
+Loaded pretrained full state from pretrained/Pendulum-v1_pretrain_s0.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward    -187.5 | time      0s
+[ckpt] online step 0 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -187.6 | time      0s
+[hybrid-online] step    2000 | avg reward    -187.5 | time      5s
+[ckpt] online step 2000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+[hybrid-online] step    3000 | avg reward    -186.7 | time     11s
+[hybrid-online] step    4000 | avg reward    -186.3 | time     16s
+[ckpt] online step 4000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+[hybrid-online] step    5000 | avg reward    -186.1 | time     21s
+[hybrid-online] step    6000 | avg reward    -185.9 | time     26s
+[ckpt] online step 6000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+[hybrid-online] step    7000 | avg reward    -178.2 | time     30s
+[hybrid-online] step    8000 | avg reward    -177.1 | time     35s
+[ckpt] online step 8000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+[hybrid-online] step    9000 | avg reward    -176.1 | time     40s
+[hybrid-online] step   10000 | avg reward    -175.7 | time     44s
+[ckpt] online step 10000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   11000 | avg reward    -176.9 | time     49s
+[hybrid-online] step   12000 | avg reward    -175.9 | time     54s
+[ckpt] online step 12000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   13000 | avg reward    -176.5 | time     58s
+[hybrid-online] step   14000 | avg reward    -171.0 | time     63s
+[ckpt] online step 14000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   15000 | avg reward    -170.5 | time     68s
+[hybrid-online] step   16000 | avg reward    -176.0 | time     72s
+[ckpt] online step 16000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   17000 | avg reward    -170.2 | time     77s
+[hybrid-online] step   18000 | avg reward    -170.0 | time     82s
+[ckpt] online step 18000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   19000 | avg reward    -169.6 | time     87s
+[hybrid-online] step   20000 | avg reward    -170.6 | time     92s
+[ckpt] online step 20000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+[ckpt] done step 0 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 0
+Average Reward (last 3 evals): -170.1 | best: -169.6
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=85.9, online_env_s=2.5, mixer_s=0.4
+Mean offline ratio: 0.220
+==================================================
+Saved outputs with prefix /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s0/Pendulum-v1_hybrid_td_s0_
+  OK ratio=0.22; post-pretrain -187.52247893493458 vs static -187.52247893493458
+
+== Pendulum-v1 seed 1 ratio 0.22
+/Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode hybrid --online_steps 20000 --offline_steps 30000 --pretrain_steps 30000 --start_steps 2000 --update_after 1000 --hybrid_update_after 1000 --batch_size 256 --replay_size 100000 --cql_alpha 1.0 --finetune_cql_alpha 0.0 --eval_every 1000 --eval_episodes 10 --eval_seed_base 100000 --target_return -250.0 --ckpt_every 2000 --pretrained pretrained/Pendulum-v1_pretrain_s1.pt --seed 1 --mix td --mix_min 0.22 --mix_max 0.22 --td_beta 0.99 --road_period 200 --road_c 2.0 --road_kappa 1.0 --road_tau 1000 --road_rq_batch 256 --outdir /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1 --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: hybrid/td | seed: 1 | outdir: /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+Loaded 20000 offline transitions from ./offline_dataset_Pendulum-v1.pkl
+Loaded pretrained full state from pretrained/Pendulum-v1_pretrain_s1.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward    -187.8 | time      0s
+[ckpt] online step 0 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -187.8 | time      0s
+[hybrid-online] step    2000 | avg reward    -183.8 | time      5s
+[ckpt] online step 2000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+[hybrid-online] step    3000 | avg reward    -185.0 | time     10s
+[hybrid-online] step    4000 | avg reward    -184.2 | time     15s
+[ckpt] online step 4000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+[hybrid-online] step    5000 | avg reward    -187.4 | time     21s
+[hybrid-online] step    6000 | avg reward    -175.9 | time     26s
+[ckpt] online step 6000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+[hybrid-online] step    7000 | avg reward    -170.4 | time     31s
+[hybrid-online] step    8000 | avg reward    -169.8 | time     36s
+[ckpt] online step 8000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+[hybrid-online] step    9000 | avg reward    -170.2 | time     41s
+[hybrid-online] step   10000 | avg reward    -169.6 | time     46s
+[ckpt] online step 10000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   11000 | avg reward    -169.5 | time     51s
+[hybrid-online] step   12000 | avg reward    -169.2 | time     56s
+[ckpt] online step 12000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   13000 | avg reward    -169.8 | time     61s
+[hybrid-online] step   14000 | avg reward    -170.0 | time     66s
+[ckpt] online step 14000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   15000 | avg reward    -169.5 | time     70s
+[hybrid-online] step   16000 | avg reward    -170.0 | time     75s
+[ckpt] online step 16000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   17000 | avg reward    -169.7 | time     79s
+[hybrid-online] step   18000 | avg reward    -169.8 | time     84s
+[ckpt] online step 18000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   19000 | avg reward    -175.0 | time     88s
+[hybrid-online] step   20000 | avg reward    -175.7 | time     93s
+[ckpt] online step 20000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+[ckpt] done step 0 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 0
+Average Reward (last 3 evals): -173.5 | best: -169.2
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=87.0, online_env_s=2.6, mixer_s=0.4
+Mean offline ratio: 0.220
+==================================================
+Saved outputs with prefix /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s1/Pendulum-v1_hybrid_td_s1_
+  OK ratio=0.22; post-pretrain -187.83511367476459 vs static -187.83511367476459
+
+== Pendulum-v1 seed 2 ratio 0.22
+/Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode hybrid --online_steps 20000 --offline_steps 30000 --pretrain_steps 30000 --start_steps 2000 --update_after 1000 --hybrid_update_after 1000 --batch_size 256 --replay_size 100000 --cql_alpha 1.0 --finetune_cql_alpha 0.0 --eval_every 1000 --eval_episodes 10 --eval_seed_base 100000 --target_return -250.0 --ckpt_every 2000 --pretrained pretrained/Pendulum-v1_pretrain_s2.pt --seed 2 --mix td --mix_min 0.22 --mix_max 0.22 --td_beta 0.99 --road_period 200 --road_c 2.0 --road_kappa 1.0 --road_tau 1000 --road_rq_batch 256 --outdir /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2 --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: hybrid/td | seed: 2 | outdir: /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+Loaded 20000 offline transitions from ./offline_dataset_Pendulum-v1.pkl
+Loaded pretrained full state from pretrained/Pendulum-v1_pretrain_s2.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward    -188.5 | time      0s
+[ckpt] online step 0 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -188.3 | time      0s
+[hybrid-online] step    2000 | avg reward    -185.5 | time      5s
+[ckpt] online step 2000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+[hybrid-online] step    3000 | avg reward    -185.9 | time     10s
+[hybrid-online] step    4000 | avg reward    -187.7 | time     14s
+[ckpt] online step 4000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+[hybrid-online] step    5000 | avg reward    -189.3 | time     19s
+[hybrid-online] step    6000 | avg reward    -187.5 | time     23s
+[ckpt] online step 6000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+[hybrid-online] step    7000 | avg reward    -179.1 | time     28s
+[hybrid-online] step    8000 | avg reward    -188.2 | time     33s
+[ckpt] online step 8000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+[hybrid-online] step    9000 | avg reward    -189.1 | time     37s
+[hybrid-online] step   10000 | avg reward    -188.9 | time     42s
+[ckpt] online step 10000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+[hybrid-online] step   11000 | avg reward    -179.8 | time     47s
+[hybrid-online] step   12000 | avg reward    -179.0 | time     51s
+[ckpt] online step 12000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+[hybrid-online] step   13000 | avg reward    -177.1 | time     56s
+[hybrid-online] step   14000 | avg reward    -178.0 | time     61s
+[ckpt] online step 14000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+[hybrid-online] step   15000 | avg reward    -177.0 | time     66s
+[hybrid-online] step   16000 | avg reward    -177.1 | time     70s
+[ckpt] online step 16000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+[hybrid-online] step   17000 | avg reward    -169.6 | time     75s
+[hybrid-online] step   18000 | avg reward    -169.9 | time     80s
+[ckpt] online step 18000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+[hybrid-online] step   19000 | avg reward    -170.3 | time     84s
+[hybrid-online] step   20000 | avg reward    -170.2 | time     89s
+[ckpt] online step 20000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+[ckpt] done step 0 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 0
+Average Reward (last 3 evals): -170.1 | best: -169.6
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=83.4, online_env_s=2.3, mixer_s=0.4
+Mean offline ratio: 0.220
+==================================================
+Saved outputs with prefix /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s2/Pendulum-v1_hybrid_td_s2_
+  OK ratio=0.22; post-pretrain -188.4629339125912 vs static -188.4629339125912
+
+== Pendulum-v1 seed 3 ratio 0.22
+/Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode hybrid --online_steps 20000 --offline_steps 30000 --pretrain_steps 30000 --start_steps 2000 --update_after 1000 --hybrid_update_after 1000 --batch_size 256 --replay_size 100000 --cql_alpha 1.0 --finetune_cql_alpha 0.0 --eval_every 1000 --eval_episodes 10 --eval_seed_base 100000 --target_return -250.0 --ckpt_every 2000 --pretrained pretrained/Pendulum-v1_pretrain_s3.pt --seed 3 --mix td --mix_min 0.22 --mix_max 0.22 --td_beta 0.99 --road_period 200 --road_c 2.0 --road_kappa 1.0 --road_tau 1000 --road_rq_batch 256 --outdir /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3 --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: hybrid/td | seed: 3 | outdir: /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+Loaded 20000 offline transitions from ./offline_dataset_Pendulum-v1.pkl
+Loaded pretrained full state from pretrained/Pendulum-v1_pretrain_s3.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward    -188.6 | time      0s
+[ckpt] online step 0 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -188.5 | time      0s
+[hybrid-online] step    2000 | avg reward    -185.5 | time      5s
+[ckpt] online step 2000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+[hybrid-online] step    3000 | avg reward    -188.8 | time     10s
+[hybrid-online] step    4000 | avg reward    -189.8 | time     14s
+[ckpt] online step 4000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+[hybrid-online] step    5000 | avg reward    -177.1 | time     19s
+[hybrid-online] step    6000 | avg reward    -177.3 | time     23s
+[ckpt] online step 6000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+[hybrid-online] step    7000 | avg reward    -176.2 | time     28s
+[hybrid-online] step    8000 | avg reward    -175.2 | time     33s
+[ckpt] online step 8000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+[hybrid-online] step    9000 | avg reward    -170.1 | time     37s
+[hybrid-online] step   10000 | avg reward    -176.3 | time     42s
+[ckpt] online step 10000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+[hybrid-online] step   11000 | avg reward    -176.2 | time     46s
+[hybrid-online] step   12000 | avg reward    -176.2 | time     51s
+[ckpt] online step 12000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+[hybrid-online] step   13000 | avg reward    -177.0 | time     56s
+[hybrid-online] step   14000 | avg reward    -176.3 | time     62s
+[ckpt] online step 14000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+[hybrid-online] step   15000 | avg reward    -176.0 | time     66s
+[hybrid-online] step   16000 | avg reward    -176.2 | time     71s
+[ckpt] online step 16000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+[hybrid-online] step   17000 | avg reward    -172.3 | time     76s
+[hybrid-online] step   18000 | avg reward    -176.8 | time     80s
+[ckpt] online step 18000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+[hybrid-online] step   19000 | avg reward    -176.8 | time     85s
+[hybrid-online] step   20000 | avg reward    -177.6 | time     89s
+[ckpt] online step 20000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+[ckpt] done step 0 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 0
+Average Reward (last 3 evals): -177.1 | best: -170.1
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=83.5, online_env_s=2.4, mixer_s=0.4
+Mean offline ratio: 0.220
+==================================================
+Saved outputs with prefix /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s3/Pendulum-v1_hybrid_td_s3_
+  OK ratio=0.22; post-pretrain -188.56767563550912 vs static -188.56767563550912
+
+== Pendulum-v1 seed 4 ratio 0.22
+/Users/nath/Projects/ars_bench/.venv/bin/python train.py --env Pendulum-v1 --mode hybrid --online_steps 20000 --offline_steps 30000 --pretrain_steps 30000 --start_steps 2000 --update_after 1000 --hybrid_update_after 1000 --batch_size 256 --replay_size 100000 --cql_alpha 1.0 --finetune_cql_alpha 0.0 --eval_every 1000 --eval_episodes 10 --eval_seed_base 100000 --target_return -250.0 --ckpt_every 2000 --pretrained pretrained/Pendulum-v1_pretrain_s4.pt --seed 4 --mix td --mix_min 0.22 --mix_max 0.22 --td_beta 0.99 --road_period 200 --road_c 2.0 --road_kappa 1.0 --road_tau 1000 --road_rq_batch 256 --outdir /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4 --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: Pendulum-v1 | mode: hybrid/td | seed: 4 | outdir: /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4
+obs_dim=3 act_dim=1 act_limit=2.0 | target=-250.0 solved=None | cql_alpha=1.0
+Loaded 20000 offline transitions from ./offline_dataset_Pendulum-v1.pkl
+Loaded pretrained full state from pretrained/Pendulum-v1_pretrain_s4.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward    -188.1 | time      0s
+[ckpt] online step 0 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+[hybrid-online] step    1000 | avg reward    -188.1 | time      0s
+[hybrid-online] step    2000 | avg reward    -186.3 | time      5s
+[ckpt] online step 2000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+[hybrid-online] step    3000 | avg reward    -187.1 | time      9s
+[hybrid-online] step    4000 | avg reward    -187.6 | time     13s
+[ckpt] online step 4000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+[hybrid-online] step    5000 | avg reward    -186.4 | time     17s
+[hybrid-online] step    6000 | avg reward    -177.6 | time     21s
+[ckpt] online step 6000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+[hybrid-online] step    7000 | avg reward    -186.9 | time     26s
+[hybrid-online] step    8000 | avg reward    -189.4 | time     30s
+[ckpt] online step 8000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+[hybrid-online] step    9000 | avg reward    -190.1 | time     34s
+[hybrid-online] step   10000 | avg reward    -191.2 | time     38s
+[ckpt] online step 10000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+[hybrid-online] step   11000 | avg reward    -190.9 | time     43s
+[hybrid-online] step   12000 | avg reward    -189.9 | time     47s
+[ckpt] online step 12000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+[hybrid-online] step   13000 | avg reward    -176.3 | time     51s
+[hybrid-online] step   14000 | avg reward    -186.4 | time     55s
+[ckpt] online step 14000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+[hybrid-online] step   15000 | avg reward    -176.1 | time     59s
+[hybrid-online] step   16000 | avg reward    -186.1 | time     64s
+[ckpt] online step 16000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+[hybrid-online] step   17000 | avg reward    -175.3 | time     68s
+[hybrid-online] step   18000 | avg reward    -175.8 | time     72s
+[ckpt] online step 18000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+[hybrid-online] step   19000 | avg reward    -176.3 | time     76s
+[hybrid-online] step   20000 | avg reward    -176.2 | time     81s
+[ckpt] online step 20000 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+[ckpt] done step 0 -> /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_ckpt.pt
+==================================================
+Convergence Speed (first step reaching -250.0): 0
+Average Reward (last 3 evals): -176.1 | best: -175.3
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=75.3, online_env_s=2.2, mixer_s=0.4
+Mean offline ratio: 0.220
+==================================================
+Saved outputs with prefix /Users/nath/Projects/ars_bench/sweep_out/Pendulum-v1_r022_s4/Pendulum-v1_hybrid_td_s4_
+  OK ratio=0.22; post-pretrain -188.14995119546725 vs static -188.14995119546725
+
+== BipedalWalker-v3 seed 0 ratio 0.28
+/Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --mode hybrid --online_steps 150000 --offline_steps 50000 --pretrain_steps 50000 --start_steps 10000 --update_after 10000 --hybrid_update_after 1000 --batch_size 256 --replay_size 300000 --cql_alpha 0.5 --finetune_cql_alpha 0.0 --eval_every 5000 --eval_episodes 10 --eval_seed_base 100000 --target_return 200.0 --solved_return 300.0 --ckpt_every 10000 --pretrained pretrained/BipedalWalker-v3_pretrain_s0.pt --seed 0 --mix td --mix_min 0.28 --mix_max 0.28 --td_beta 0.99 --road_period 200 --road_c 2.0 --road_kappa 1.0 --road_tau 1000 --road_rq_batch 256 --outdir /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0 --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: hybrid/td | seed: 0 | outdir: /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+Loaded 300000 offline transitions from ./offline_dataset_BipedalWalker-v3.pkl
+Loaded pretrained full state from pretrained/BipedalWalker-v3_pretrain_s0.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward      -5.8 | time      1s
+[ckpt] online step 0 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step    5000 | avg reward      12.4 | time     19s
+[hybrid-online] step   10000 | avg reward      96.1 | time     42s
+[ckpt] online step 10000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   15000 | avg reward     197.0 | time     66s
+[hybrid-online] step   20000 | avg reward     305.4 | time     91s
+[ckpt] online step 20000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   25000 | avg reward     311.8 | time    116s
+[hybrid-online] step   30000 | avg reward     272.4 | time    142s
+[ckpt] online step 30000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   35000 | avg reward     309.3 | time    168s
+[hybrid-online] step   40000 | avg reward     289.3 | time    195s
+[ckpt] online step 40000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   45000 | avg reward     292.2 | time    221s
+[hybrid-online] step   50000 | avg reward     312.0 | time    248s
+[ckpt] online step 50000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   55000 | avg reward     273.5 | time    276s
+[hybrid-online] step   60000 | avg reward     311.4 | time    303s
+[ckpt] online step 60000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   65000 | avg reward     309.0 | time    328s
+[hybrid-online] step   70000 | avg reward     212.9 | time    352s
+[ckpt] online step 70000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   75000 | avg reward     294.3 | time    377s
+[hybrid-online] step   80000 | avg reward     243.3 | time    401s
+[ckpt] online step 80000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   85000 | avg reward     315.3 | time    425s
+[hybrid-online] step   90000 | avg reward     252.3 | time    449s
+[ckpt] online step 90000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step   95000 | avg reward     313.3 | time    474s
+[hybrid-online] step  100000 | avg reward     311.7 | time    498s
+[ckpt] online step 100000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step  105000 | avg reward     313.5 | time    523s
+[hybrid-online] step  110000 | avg reward     314.3 | time    551s
+[ckpt] online step 110000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step  115000 | avg reward     319.0 | time    578s
+[hybrid-online] step  120000 | avg reward     251.2 | time    606s
+[ckpt] online step 120000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step  125000 | avg reward     183.7 | time    633s
+[hybrid-online] step  130000 | avg reward     258.2 | time    660s
+[ckpt] online step 130000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step  135000 | avg reward     314.7 | time    688s
+[hybrid-online] step  140000 | avg reward     292.9 | time    715s
+[ckpt] online step 140000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[hybrid-online] step  145000 | avg reward     257.3 | time    742s
+[hybrid-online] step  150000 | avg reward     315.9 | time    770s
+[ckpt] online step 150000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+[ckpt] done step 0 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): 20000
+Solved (first step reaching 300.0): 20000
+Average Reward (last 3 evals): 288.7 | best: 319.0
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=701.3, online_env_s=34.9, mixer_s=3.3
+Mean offline ratio: 0.280
+==================================================
+Saved outputs with prefix /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s0/BipedalWalker-v3_hybrid_td_s0_
+  OK ratio=0.28; post-pretrain -22.39609146118164 vs static -22.39609146118164
+
+== BipedalWalker-v3 seed 1 ratio 0.28
+/Users/nath/Projects/ars_bench/.venv/bin/python train.py --env BipedalWalker-v3 --mode hybrid --online_steps 150000 --offline_steps 50000 --pretrain_steps 50000 --start_steps 10000 --update_after 10000 --hybrid_update_after 1000 --batch_size 256 --replay_size 300000 --cql_alpha 0.5 --finetune_cql_alpha 0.0 --eval_every 5000 --eval_episodes 10 --eval_seed_base 100000 --target_return 200.0 --solved_return 300.0 --ckpt_every 10000 --pretrained pretrained/BipedalWalker-v3_pretrain_s1.pt --seed 1 --mix td --mix_min 0.28 --mix_max 0.28 --td_beta 0.99 --road_period 200 --road_c 2.0 --road_kappa 1.0 --road_tau 1000 --road_rq_batch 256 --outdir /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1 --device cpu --threads 4
+Device: cpu | threads: 4 | host: nnefus-MacBook-Pro.local | env: BipedalWalker-v3 | mode: hybrid/td | seed: 1 | outdir: /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1
+obs_dim=24 act_dim=4 act_limit=1.0 | target=200.0 solved=300.0 | cql_alpha=0.5
+Loaded 300000 offline transitions from ./offline_dataset_BipedalWalker-v3.pkl
+Loaded pretrained full state from pretrained/BipedalWalker-v3_pretrain_s1.pt (pretraining skipped)
+[post-pretrain] step       0 | avg reward     102.2 | time      1s
+[ckpt] online step 0 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step    5000 | avg reward     141.2 | time     24s
+[hybrid-online] step   10000 | avg reward     233.0 | time     53s
+[ckpt] online step 10000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   15000 | avg reward     282.3 | time     82s
+[hybrid-online] step   20000 | avg reward     295.4 | time    110s
+[ckpt] online step 20000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   25000 | avg reward     202.2 | time    137s
+[hybrid-online] step   30000 | avg reward     293.5 | time    165s
+[ckpt] online step 30000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   35000 | avg reward     282.9 | time    192s
+[hybrid-online] step   40000 | avg reward     197.8 | time    220s
+[ckpt] online step 40000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   45000 | avg reward     309.5 | time    248s
+[hybrid-online] step   50000 | avg reward     -27.7 | time    275s
+[ckpt] online step 50000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   55000 | avg reward     237.9 | time    302s
+[hybrid-online] step   60000 | avg reward     312.4 | time    327s
+[ckpt] online step 60000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   65000 | avg reward     285.0 | time    353s
+[hybrid-online] step   70000 | avg reward     278.9 | time    378s
+[ckpt] online step 70000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   75000 | avg reward     313.6 | time    403s
+[hybrid-online] step   80000 | avg reward     313.6 | time    428s
+[ckpt] online step 80000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   85000 | avg reward     272.5 | time    453s
+[hybrid-online] step   90000 | avg reward     244.7 | time    478s
+[ckpt] online step 90000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step   95000 | avg reward     314.0 | time    504s
+[hybrid-online] step  100000 | avg reward     311.9 | time    529s
+[ckpt] online step 100000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step  105000 | avg reward     315.8 | time    555s
+[hybrid-online] step  110000 | avg reward     314.5 | time    584s
+[ckpt] online step 110000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step  115000 | avg reward     314.4 | time    610s
+[hybrid-online] step  120000 | avg reward     316.9 | time    635s
+[ckpt] online step 120000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step  125000 | avg reward     314.5 | time    663s
+[hybrid-online] step  130000 | avg reward     315.7 | time    692s
+[ckpt] online step 130000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step  135000 | avg reward     319.0 | time    720s
+[hybrid-online] step  140000 | avg reward     317.3 | time    749s
+[ckpt] online step 140000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[hybrid-online] step  145000 | avg reward     305.5 | time    777s
+[hybrid-online] step  150000 | avg reward     313.8 | time    806s
+[ckpt] online step 150000 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+[ckpt] done step 0 -> /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_ckpt.pt
+==================================================
+Convergence Speed (first step reaching 200.0): 10000
+Solved (first step reaching 300.0): 45000
+Average Reward (last 3 evals): 312.2 | best: 319.0
+Timing (s): pretrain_update_s=0.0, offline_update_s=0.0, online_update_s=734.1, online_env_s=35.9, mixer_s=3.6
+Mean offline ratio: 0.280
+==================================================
+Saved outputs with prefix /Users/nath/Projects/ars_bench/sweep_out/BipedalWalker-v3_r028_s1/BipedalWalker-v3_hybrid_td_s1_
+  OK ratio=0.28; post-pretrain 62.88710403442383 vs static 62.88710403442383
+
+DONE: upload step6_upload.zip (74 files)

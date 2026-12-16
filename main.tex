@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath,amssymb,graphicx,booktabs,url,xcolor}
+\setlength{\columnsep}{0.7cm}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\title{\vspace{-1.5cm}\large\bfseries A Computationally Lightweight TD-Error Heuristic for Offline-to-Online Data Mixing in Non-linear Continuous Control}
+\author{\normalsize Student ID 20705519}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1cm}
+
+\section{Introduction}
+Reinforcement learning (RL) agents that learn only online need many environment interactions, while agents trained only on logged data are limited by what that data covers. Offline-to-online RL combines the two: an agent is pretrained on a fixed dataset and then fine-tuned by interaction. During fine-tuning each training batch can draw from both sources, and the fraction taken from the offline data (the \emph{mixing ratio}) affects stability and final performance. A common choice is a fixed 50/50 split \cite{ball2023,nakamoto2023}, but the best ratio can depend on the environment, the data and the stage of training \cite{road}.
+
+Two recent papers motivate this work. ROAD \cite{road} frames the choice of ratio as a bi-level optimisation problem and, in practice, solves it with a multi-armed bandit. Its evaluation centres on performance; the cost of adaptation is reported only qualitatively \cite{roadarxiv}. Zhang and Sinclair \cite{zhang2026} give regret guarantees for adaptively using offline data, including under environment shift, but only for linear mixture Markov decision processes (MDPs), which do not cover neural actor--critic control of non-linear systems.
+
+This leaves two gaps. \textbf{Gap 1}: the training-time cost of automating the mixing ratio is under-examined. \textbf{Gap 2}: the theory is confined to linear structure, so mixing rules for non-linear control must be validated empirically. We propose a data-mixing heuristic that reuses a signal the critic update already produces, the temporal-difference (TD) error of offline and online samples, to set the ratio. The research questions were fixed before the experiments:
+
+\textbf{RQ1}: Can the heuristic reduce training time compared with bi-level (ROAD) mixing by at least 20\%?
+
+\textbf{RQ2}: Does it keep final average reward and convergence speed within a competitive threshold of static and ROAD mixing? (Operationalised in Section~3.3.)
+
+Our contributions are: (i) a TD-balance mixing heuristic with two ablations; (ii) a controlled comparison with static mixing, a reimplementation of ROAD and online learning on Pendulum-v1 and BipedalWalker-v3 \cite{gym}; and (iii) results against RQ1 and RQ2. RQ1 was not supported: neither adaptive mixer added more than 0.6\% to training time, so there was little overhead for the heuristic to remove. RQ2 was supported on Pendulum-v1, where the policy is at the performance ceiling, and was inconclusive on BipedalWalker-v3, which had only two seeds.
+
+\section{Background}
+Soft actor--critic (SAC) \cite{sac} is an off-policy method that learns a stochastic policy and two Q-functions from a replay buffer, which makes it natural to mix stored and new transitions. Learning from offline data alone tends to overestimate the value of unseen actions; conservative Q-learning (CQL) \cite{cql} penalises this. Carrying a pessimistic critic into online learning can cause an initial performance drop. Responses include calibrating the value estimates (Cal-QL \cite{nakamoto2023}), prioritising near-on-policy samples (balanced replay \cite{lee2022}), symmetric 50/50 sampling without pretraining (RLPD \cite{ball2023}), and discarding offline data after a warm-start \cite{zhou2025}.
+
+\paragraph{ROAD.} Let $m$ be the offline ratio. ROAD treats $m$ as an outer-level decision that maximises policy return, with Q-learning as the inner level. Its practical algorithm holds $m$ fixed for a period, then scores it with $R_q=\Delta_{\mathrm{off}}-\kappa\Delta_{\mathrm{on}}$, where each $\Delta$ is the mean Q-value of policy actions minus that of stored actions, on offline or online states. An upper-confidence-bound (UCB) rule picks the next ratio from $\{0.1,\dots,0.5\}$ \cite{road}. It was chosen as the closest adaptive comparator. Its published evaluation uses D4RL tasks and $10^6$ online steps.
+
+\paragraph{Linear mixture MDPs.} Zhang and Sinclair's algorithm keeps an online-only and an offline--online estimate of the transition parameter and relies on whichever is more reliable, matching online-only regret when the offline data are uninformative \cite{zhang2026}. It was chosen as a principled account of when offline data help. It motivates adaptivity, but its estimators and bounds rely on linear features, so we take its question and not its algorithm.
+
+\section{Methods}
+\subsection{Agent and data}
+All methods share one SAC implementation with two 2$\times$256 critics, learning rate $3\times10^{-4}$, batch size 256, and one gradient update per environment step after a short warm-up. Each environment's offline dataset is the replay data of our own SAC run: 20k transitions for Pendulum and 300k for BipedalWalker. CQL pretraining (30k and 50k gradient steps; penalty weight \todo{insert preset values}, below ROAD's 5.0) produces one checkpoint per seed, shared by every hybrid method, so methods start from identical weights. Online fine-tuning runs for 20k steps (5 seeds) on Pendulum and 150k steps (2 seeds) on BipedalWalker.
+
+\subsection{Mixing rules}
+\textbf{Static}: $m=0.5$.
+
+\textbf{TD (proposed)}: after each update, the mean absolute TD error (averaged over both critics) is taken separately over the offline and online parts of the batch, and each is smoothed with an exponential moving average ($\beta=0.99$), giving $d_{\mathrm{off}}$ and $d_{\mathrm{on}}$. The next ratio is
+\begin{equation*}
+m = 0.1 + 0.4\,\frac{d_{\mathrm{on}}}{d_{\mathrm{on}}+d_{\mathrm{off}}}.
+\end{equation*}
+A larger online error therefore adds more offline data as an anchor. This follows the interpretation of ROAD's theoretical gradient, which contrasts the TD errors of online and offline samples (App.~A.2 of \cite{roadarxiv}); the rule is a heuristic inspired by it, not a derivation. The first update uses $m=0.3$.
+
+\textbf{Ablations} (Pendulum): \emph{TD-inverted} swaps $d_{\mathrm{on}}$ and $d_{\mathrm{off}}$; \emph{TD-no-smoothing} sets $\beta=0$.
+
+\textbf{ROAD}: our reimplementation uses ROAD's arms, $c=2$, $\kappa=1$ and window $\tau=1000$, a period of 200 environment steps, the minimum of the twin critics, and 256 samples per buffer for $R_q$. Each arm is tried once first. With 95 or 745 periods the window never slides.
+
+\textbf{ROAD-norm} (sensitivity check, not part of ROAD): $R_q$ is divided by its running standard deviation so that the UCB exploration bonus matches the reward scale. It was specified in advance and $c$ was not tuned.
+
+\textbf{Online SAC} (no pretraining or offline data) is the online-only condition.
+
+\subsection{Evaluation and operationalisation}
+Every 1k (Pendulum) or 5k (BipedalWalker) steps the policy is evaluated on 10 fixed-seed episodes. Returns $R$ are normalised as $100(R-R_{\mathrm{rand}})/(R_{\mathrm{ref}}-R_{\mathrm{rand}})$, with $(R_{\mathrm{rand}},R_{\mathrm{ref}})=(-1253.6,-166.9)$ for Pendulum and $(-99.0,281.2)$ for BipedalWalker; $R_{\mathrm{ref}}$ is the mean of the last 20 or 100 data-collection episodes, so scores can exceed 100. \emph{Final} reward is the mean of the last three evaluations; \emph{average} reward is the mean over all online evaluations. \emph{Convergence} is the first step from which the three-evaluation trailing mean stays at or above 90\% of the mean static final score.
+
+\emph{Time} is online-phase wall-clock for environment steps, sampling, mixing and updates, excluding evaluation and checkpointing. All timed runs used one Apple M1 Pro CPU (4 threads), serially with seeds interleaved. ROAD-norm was run later, so its time is not used for RQ1.
+
+For RQ1, the time reduction is $(t_{\mathrm{ROAD}}-t_{\mathrm{TD}})/t_{\mathrm{ROAD}}$, paired by seed; the RQ is supported if the 95\% $t$-interval lies above 20\%. For RQ2, the RQ's 5\% margin was applied to the final score on the normalised scale (5 points), and a 90\% paired $t$-interval of the final-score difference must lie within $\pm5$ points. Convergence speed had no margin fixed in advance, so it is reported descriptively. Convergence was not tested against a 5\% margin, and this is a deviation from the RQ's wording.
+
+\section{Results}
+\begin{table*}[t]
+\centering
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & Final & Average & Converged: $n$ (median step) & Time (s) & Mixer (\%)\\
+\midrule
+\multicolumn{6}{l}{\emph{Pendulum-v1 (5 seeds)}}\\
+Online SAC & $98.4\pm0.3$ & $79.3\pm1.7$ & 5/5 (6k) & $111\pm1$ & --\\
+Static 50/50 & $99.4\pm0.3$ & $98.9\pm0.3$ & 5/5 (2k) & $101\pm12$ & 0.06\\
+ROAD & $99.4\pm0.5$ & $99.0\pm0.3$ & 5/5 (2k) & $100\pm10$ & 0.28\\
+ROAD-norm & $99.4\pm0.4$ & $99.0\pm0.3$ & 5/5 (2k) & $83\pm3^{*}$ & 0.28\\
+TD (proposed) & $99.5\pm0.3$ & $98.9\pm0.4$ & 5/5 (2k) & $106\pm14$ & 0.54\\
+TD-inverted & $99.4\pm0.3$ & $99.0\pm0.2$ & 5/5 (2k) & $105\pm12$ & 0.53\\
+TD-no-smoothing & $99.4\pm0.3$ & $99.0\pm0.3$ & 5/5 (2k) & $102\pm16$ & 0.53\\
+\midrule
+\multicolumn{6}{l}{\emph{BipedalWalker-v3 (2 seeds)}}\\
+Online SAC & $69.0\pm39.1$ & $22.3\pm18.6$ & 1/2 (145k) & $718\pm54$ & --\\
+Static 50/50 & $106.9\pm1.7$ & $100.9\pm1.8$ & 2/2 (32.5k) & $783\pm4$ & 0.05\\
+ROAD & $98.7\pm14.3$ & $97.9\pm0.4$ & 1/2 (55k) & $748\pm3$ & 0.28\\
+ROAD-norm & $108.2\pm2.7$ & $105.3\pm0.6$ & 2/2 (20k) & $839\pm176^{*}$ & 0.30\\
+TD (proposed) & $101.9\pm9.8$ & $99.4\pm2.3$ & 1/2 (35k) & $754\pm8$ & 0.44\\
+\bottomrule
+\end{tabular}
+\caption{Normalised scores and online-phase time (mean $\pm$ standard deviation over seeds). Median convergence step counts only the runs that converged. $^{*}$Run at a different time; not comparable.}
+\label{tab:main}
+\end{table*}
+
+\subsection{Training time (RQ1)}
+RQ1 was \textbf{not supported} on either environment. The time reduction of TD relative to ROAD was $-6.2\%$ (95\% CI $[-23.6, 11.1]$) on Pendulum and $-0.8\%$ $[-6.4, 4.8]$ on BipedalWalker; negative values mean TD was slower. No difference was detected, and both intervals lie below 20\%. The mixer logic explains why a large saving was not available. ROAD's mixer took 0.28\% of online time on Pendulum, so even removing it entirely would save far less than 20\%. TD's mixer was slower than ROAD's (0.58 vs 0.28\,s on Pendulum, 3.35 vs 2.06\,s on BipedalWalker), since TD acts after every update while ROAD evaluates $R_q$ once per 200 steps.
+
+\subsection{Reward and convergence (RQ2)}
+On Pendulum, TD's final reward was equivalent to static mixing (difference 0.1, 90\% CI $[-0.0, 0.3]$) and to ROAD (0.1, $[-0.1, 0.3]$), so RQ2 was supported on that environment. This is weak evidence: the shared pretrained policy already scored 98.0, so there was little left to separate. For the same reason every hybrid ``converged'' at 2k steps, the earliest value the metric can return.
+
+On BipedalWalker, the mean post-pretraining score was 38.7 and every hybrid's mean curve exceeded 90 by about 30k steps (Figure~\ref{fig:curves}). RQ2 was \textbf{inconclusive} here: TD minus static was $-5.0$ $[-41.3, 31.3]$ and TD minus ROAD $3.1$ $[-104.5, 110.8]$. The lower final means of ROAD and TD each reflect one seed with a late dip, while their best scores (about 109.5) matched static's (108.8). Convergence counts do not support a ranking.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{paper_figs/fig_curves_BipedalWalker.pdf}
+\caption{BipedalWalker evaluation score: mean over 2 seeds, band shows min--max; dotted line is 90\% of the static final score.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{Online-only comparison}
+The clearest effect is between hybrid and online-only learning. On Pendulum, TD's average reward exceeded online SAC's by 19.6 points (90\% CI $[18.3, 21.0]$), although final rewards were equivalent; static mixing gave a similar gain (19.7), so it is not specific to TD. On BipedalWalker the hybrid means were far higher, but the two-seed interval includes zero. These comparisons do not charge the hybrids for dataset collection or pretraining.
+
+\subsection{What the mixers chose}
+The TD ratio settled within the first few thousand steps and then barely moved (mean 0.222 on Pendulum, 0.283 on BipedalWalker; Figure~\ref{fig:mix}). It behaved much like a static ratio below 0.5. Inverting the signal raised the ratio to 0.369, and removing smoothing added noise, but neither changed reward at the Pendulum ceiling.
+
+ROAD stayed close to uniform. On BipedalWalker each arm took about 20\% of periods and mean $R_q$ per arm differed by under 0.01, whereas the late UCB bonus is about 0.30, so exploration dominated. On Pendulum the most chosen arm took 26--31\% of periods, with only marginal differences in $R_q$ (0.16--0.24). ROAD-norm concentrated more (up to 69\% on one arm) but preferred different arms in different seeds, so it does not identify a best ratio.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{paper_figs/fig_mix.pdf}
+\caption{BipedalWalker offline ratios chosen by TD (mean over seeds) and by the ROAD variants (rolling mean over 20 periods; one seed solid, one dashed).}
+\label{fig:mix}
+\end{figure}
+
+\section{Discussion}
+\paragraph{Gap 1 and RQ1.} RQ1 tested whether adaptive mixing carries a training-time cost large enough that a lighter rule would save at least 20\%. The measurements did not show this. Both adaptive mixers used under 0.6\% of online time, and TD's rule was slower than ROAD's (Table~\ref{tab:main}). In this setting, therefore, the overhead that Gap 1 identifies was not large enough to reduce. The cost may matter with larger networks, longer training, more frequent adaptation or cheaper updates, and none of these was tested. ROAD's authors also report that their method does not significantly increase computation time \cite{roadarxiv}, which agrees with our finding for the practical algorithm.
+
+\paragraph{Gap 2 and RQ2.} The TD heuristic showed no detectable loss on Pendulum, but that environment is at ceiling and cannot separate the methods. On BipedalWalker, two seeds are too few to establish equivalence. The evidence therefore does not show that the heuristic matches the baselines on a task where they could differ. Two observations temper the value of adaptivity here: the TD ratio was nearly constant, and ROAD with unnormalised rewards was nearly uniform. These results show that the signals produced little adaptation over our budgets, with a SAC backbone and self-collected data. They do not show that adaptation is useless. Because no static ratio near 0.2--0.3 was run, we cannot say whether TD's benefit, if any, differs from simply using less offline data.
+
+\paragraph{Limitations.} Two BipedalWalker seeds support no significance claim; Pendulum is at ceiling; the budgets are far below those of the ROAD study, so our results do not contradict its performance claims; timings come from one laptop; the BipedalWalker dataset shares its algorithm and seed with the online baseline; and device differences changed post-pretraining evaluations between the pretraining and fine-tuning machines (Appendix~A).
+
+\paragraph{Future work.} The most useful next steps are a static-ratio sweep matched to TD's mean, more BipedalWalker seeds, weaker offline datasets that avoid the ceiling and create real distribution shift, and environment-shift tests that connect to Zhang and Sinclair's setting.
+
+\begin{thebibliography}{10}\small
+\bibitem{road} L. Yang, X. Liu, Y. Lu, J. Liu, W. Wang and S. Li. ROAD: Adaptive data mixing for offline-to-online reinforcement learning via bi-level optimization. \emph{Proc. IJCAI}, 5164--5172, 2026. doi:10.24963/ijcai.2026/575.
+\bibitem{roadarxiv} L. Yang et al. Extended version of \cite{road} with appendices. arXiv:2605.14497, 2026.
+\bibitem{zhang2026} Z. Zhang and S. R. Sinclair. Offline--online reinforcement learning for linear mixture MDPs. arXiv:2604.11994, 2026.
+\bibitem{sac} T. Haarnoja, A. Zhou, P. Abbeel and S. Levine. Soft actor--critic: off-policy maximum entropy deep reinforcement learning with a stochastic actor. \emph{Proc. ICML}, 1861--1870, 2018.
+\bibitem{cql} A. Kumar, A. Zhou, G. Tucker and S. Levine. Conservative Q-learning for offline reinforcement learning. \emph{NeurIPS} 33, 1179--1191, 2020.
+\bibitem{ball2023} P. J. Ball, L. Smith, I. Kostrikov and S. Levine. Efficient online reinforcement learning with offline data. \emph{Proc. ICML}, 1577--1594, 2023.
+\bibitem{nakamoto2023} M. Nakamoto et al. Cal-QL: Calibrated offline RL pre-training for efficient online fine-tuning. \emph{NeurIPS} 36, 62244--62269, 2023.
+\bibitem{lee2022} S. Lee, Y. Seo, K. Lee, P. Abbeel and J. Shin. Offline-to-online reinforcement learning via balanced replay and pessimistic Q-ensemble. \emph{Proc. CoRL}, 1702--1712, 2022.
+\bibitem{zhou2025} Z. Zhou, A. Peng, Q. Li, S. Levine and A. Kumar. Efficient online reinforcement learning fine-tuning need not retain offline data. \emph{Proc. ICLR}, 2025.
+\bibitem{gym} M. Towers et al. Gymnasium: A standard interface for reinforcement learning environments. arXiv:2407.17032, 2024.
+\end{thebibliography}
+
+\appendix
+\onecolumn
+\section{Implementation notes and deviations}
+\begin{itemize}
+\item Environments and data were chosen to fit the module (Pendulum-v1, BipedalWalker-v3) rather than D4RL or MuJoCo locomotion. The offline data are self-collected SAC replay data. The BipedalWalker dataset (300k transitions) is twice the online budget and shares its algorithm and seed with the online baseline.
+\item CQL is used with a SAC backbone and smaller penalty weights than in ROAD; 2$\times$256 critics; no orthogonal initialisation; 20k/150k online steps, not $10^6$.
+\item ROAD: 200-step period, minimum of twin critics, windowed arm counts, $\tau$ untuned, $R_q$ unnormalised.
+\item Pendulum $R_{\mathrm{ref}}$ uses the last 20 collection episodes because the last 100 include the whole run with random warm-up.
+\item RQ2 margin: the RQ's 5\% margin was applied as 5 normalised points on final reward. Convergence speed had no fixed margin.
+\item Pretraining ran on a Colab T4 and fine-tuning on the Mac. The same BipedalWalker checkpoints evaluated to $-22.4$ and $62.9$ (T4) but $-5.8$ and $102.2$ (Mac) in raw return.
+\item Not run: 25/75 or 75/25 static mixes, BipedalWalker ablations, meta-gradient baseline.
+\item Final code commit: \todo{hash}.
+\end{itemize}
+
+\section{Pendulum learning curves}
+\begin{center}
+\includegraphics[width=0.75\linewidth]{paper_figs/fig_curves_Pendulum.pdf}
+\end{center}
+
+\section{AI-use declaration}
+I used Claude (Anthropic) for code auditing and modification, a benchmarking script, literature checking, experiment planning and draft paper wording. I reviewed the outputs and take responsibility for the submitted work.
+\end{document}
